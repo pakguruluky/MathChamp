@@ -1,0 +1,6 @@
+{
+  "name": "Math Champs Problem Generator",
+  "description": "Mesin pembuat lembar kerja matematika HOTS dengan pendekatan CPA (Concrete-Pictorial-Abstract) dan gradasi kesulitan dari Discovery hingga Mastery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
