@@ -94,6 +94,7 @@ export default function App() {
   // Interface Modes
   const [tabMode, setTabMode] = useState<"interactive" | "print" | "insights">("interactive");
   const [copied, setCopied] = useState(false);
+  const [showPrintGuide, setShowPrintGuide] = useState(false);
 
   // Load history from LocalStorage
   useEffect(() => {
@@ -697,15 +698,42 @@ export default function App() {
         </div>
       </main>
 
-      {/* Floating Info Pill (Print hidden) */}
-      <div className="fixed bottom-16 right-4 bg-slate-900/90 text-white p-3.5 rounded-2xl shadow-lg border border-slate-700 text-xs font-semibold backdrop-blur max-w-sm flex gap-2 items-start print:hidden z-30">
-        <Info className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
-        <div>
-          <span className="font-black text-slate-200 block">Bagaimana Cara Print?</span>
-          <p className="text-slate-400 text-[10px] mt-0.5 leading-relaxed">
-            Klik tombol <span className="text-white font-bold">Cetak / PDF</span> di pojok kanan atas, lalu pilih opsi "Save as PDF" atau cetak menggunakan printer sekolah. Seluruh elemen panel kontrol otomatis tersembunyi!
-          </p>
-        </div>
+      {/* Floating Info Pill (Print hidden) - Small bubble toggler and popover */}
+      <div className="fixed bottom-16 right-4 flex flex-col items-end gap-2 print:hidden z-30">
+        <AnimatePresence>
+          {showPrintGuide && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 10 }}
+              className="bg-slate-900/95 text-white p-4 rounded-2xl shadow-2xl border border-slate-700 text-xs font-semibold backdrop-blur max-w-[280px] sm:max-w-sm flex gap-2.5 items-start mb-2"
+            >
+              <Info className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+              <div>
+                <div className="flex justify-between items-center gap-4">
+                  <span className="font-black text-slate-200 block text-xs">Bagaimana Cara Print?</span>
+                  <button
+                    onClick={() => setShowPrintGuide(false)}
+                    className="text-slate-400 hover:text-white text-[10px] font-bold font-mono px-1.5 py-0.5 bg-white/10 rounded cursor-pointer"
+                  >
+                    Tutup
+                  </button>
+                </div>
+                <p className="text-slate-400 text-[10px] mt-1.5 leading-relaxed font-normal">
+                  Klik tombol <span className="text-white font-bold">Cetak / PDF</span> di pojok kanan atas, lalu pilih opsi <span className="text-blue-300 font-bold">"Save as PDF"</span> atau cetak menggunakan printer sekolah. Seluruh elemen panel kontrol otomatis tersembunyi!
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <button
+          onClick={() => setShowPrintGuide(!showPrintGuide)}
+          className="w-10 h-10 bg-slate-900 hover:bg-slate-800 text-white rounded-full flex items-center justify-center shadow-lg border border-slate-700 transition-all cursor-pointer group"
+          title="Petunjuk Cetak PDF"
+        >
+          <Info className="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform" />
+        </button>
       </div>
 
       {/* Main App Footer (Geometric Balance Style) */}
