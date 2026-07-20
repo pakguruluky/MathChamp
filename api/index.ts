@@ -76,45 +76,79 @@ Berikan output dalam struktur JSON yang ditentukan secara tepat.`;
 
     const userPrompt = `Generate a TKA Graded Math Worksheet for Level: "${level}", Topic: "${topic}", containing exactly ${questionCount} problems. Ensure the problems follow the progressive step-by-step gradations.`;
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
-      contents: userPrompt,
-      config: {
-        systemInstruction,
-        temperature: 0.8,
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: Type.OBJECT,
-          required: ["level", "topic", "competency", "instructions", "problems"],
-          properties: {
-            level: { type: Type.STRING, description: "Level name, e.g. Kelas 3 SD (Level C)" },
-            topic: { type: Type.STRING, description: "Topic name, e.g. Perkalian & Pembagian dasar" },
-            competency: { type: Type.STRING, description: "Fokus kompetensi berpikir kritis yang diuji, misal: Perkalian bersusun & pembagian bersisa" },
-            instructions: { type: Type.STRING, description: "Instruksi pengerjaan lembar kerja bagi siswa" },
-            problems: {
-              type: Type.ARRAY,
-              description: "Daftar soal matematika TKA Bergradasi",
-              items: {
-                type: Type.OBJECT,
-                required: ["id", "question", "visualScenario", "solutionAnalysis", "solutionStrategy", "finalAnswer"],
-                properties: {
-                  id: { type: Type.STRING, description: "ID soal, mulai dari '1'" },
-                  question: { type: Type.STRING, description: "Teks pertanyaan matematika lengkap dengan konteks cerita menarik, dan format LaTeX untuk rumus" },
-                  visualScenario: { type: Type.STRING, description: "Deskripsi skenario visual, ilustrasi konkret, atau diagram piktorial untuk memandu pemahaman murid." },
-                  solutionAnalysis: { type: Type.STRING, description: "Analisis masalah dalam bahasa Indonesia yang membedah soal cerita/heuristik tersebut" },
-                  solutionStrategy: {
-                    type: Type.ARRAY,
-                    items: { type: Type.STRING },
-                    description: "Langkah demi langkah detail penyelesaian matematika hingga menemukan jawaban akhir secara bergradasi"
-                  },
-                  finalAnswer: { type: Type.STRING, description: "Jawaban Akhir yang singkat, padat, dan jelas" }
+    let response: any = null;
+    let attempts = 0;
+    const maxAttempts = 3;
+    let lastError: any = null;
+    let selectedModel = "gemini-3.5-flash";
+
+    while (attempts < maxAttempts) {
+      try {
+        response = await ai.models.generateContent({
+          model: selectedModel,
+          contents: userPrompt,
+          config: {
+            systemInstruction,
+            temperature: 0.8,
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: Type.OBJECT,
+              required: ["level", "topic", "competency", "instructions", "problems"],
+              properties: {
+                level: { type: Type.STRING, description: "Level name, e.g. Kelas 3 SD (Level C)" },
+                topic: { type: Type.STRING, description: "Topic name, e.g. Perkalian & Pembagian dasar" },
+                competency: { type: Type.STRING, description: "Fokus kompetensi berpikir kritis yang diuji, misal: Perkalian bersusun & pembagian bersisa" },
+                instructions: { type: Type.STRING, description: "Instruksi pengerjaan lembar kerja bagi siswa" },
+                problems: {
+                  type: Type.ARRAY,
+                  description: "Daftar soal matematika TKA Bergradasi",
+                  items: {
+                    type: Type.OBJECT,
+                    required: ["id", "question", "visualScenario", "solutionAnalysis", "solutionStrategy", "finalAnswer"],
+                    properties: {
+                      id: { type: Type.STRING, description: "ID soal, mulai dari '1'" },
+                      question: { type: Type.STRING, description: "Teks pertanyaan matematika lengkap dengan konteks cerita menarik, dan format LaTeX untuk rumus" },
+                      visualScenario: { type: Type.STRING, description: "Deskripsi skenario visual, ilustrasi konkret, atau diagram piktorial untuk memandu pemahaman murid." },
+                      solutionAnalysis: { type: Type.STRING, description: "Analisis masalah dalam bahasa Indonesia yang membedah soal cerita/heuristik tersebut" },
+                      solutionStrategy: {
+                        type: Type.ARRAY,
+                        items: { type: Type.STRING },
+                        description: "Langkah demi langkah detail penyelesaian matematika hingga menemukan jawaban akhir secara bergradasi"
+                      },
+                      finalAnswer: { type: Type.STRING, description: "Jawaban Akhir yang singkat, padat, dan jelas" }
+                    }
+                  }
                 }
               }
             }
           }
+        });
+
+        // If generation succeeded, break out of the loop
+        if (response && response.text) {
+          break;
+        }
+      } catch (err: any) {
+        lastError = err;
+        attempts++;
+        console.warn(`Attempt ${attempts} failed with model ${selectedModel}:`, err.message || err);
+
+        // Fallback to gemini-3.1-flash-lite if gemini-3.5-flash experiences 503 or other capacity issues
+        if (selectedModel === "gemini-3.5-flash") {
+          selectedModel = "gemini-3.1-flash-lite";
+          console.log(`Switching to fallback model: ${selectedModel}`);
+        }
+
+        if (attempts < maxAttempts) {
+          // Delay before retrying
+          await new Promise((resolve) => setTimeout(resolve, 1500));
         }
       }
-    });
+    }
+
+    if (!response) {
+      throw lastError || new Error("Gagal membuat konten setelah beberapa percobaan.");
+    }
 
     const resultText = response.text;
     if (!resultText) {

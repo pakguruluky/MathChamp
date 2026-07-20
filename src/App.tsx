@@ -27,14 +27,14 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
-// Beautiful default worksheet to show on first load (no empty screen) - Graded TKA Kumon-Style
+// Beautiful default worksheet to show on first load (no empty screen) - Graded TKA
 const DEFAULT_WORKSHEET: Worksheet = {
   id: "default-1",
   timestamp: Date.now(),
   level: "Kelas 3 SD (Level C)",
   topic: "Perkalian & Pembagian dasar",
   competency: "Perkalian bersusun & Pembagian bersisa",
-  instructions: "Selesaikan tantangan matematika di bawah ini dengan metode langkah demi langkah bertingkat ala Kumon untuk mencapai pemahaman konsep yang kokoh!",
+  instructions: "Selesaikan tantangan matematika di bawah ini dengan metode langkah demi langkah bertingkat secara sistematis untuk mencapai pemahaman konsep yang kokoh!",
   problems: [
     {
       id: "1",
@@ -68,7 +68,7 @@ const DEFAULT_WORKSHEET: Worksheet = {
 
 const LOADING_TIPS = [
   "Sedang merumuskan soal Tes Kemampuan Akademik (TKA) bertingkat...",
-  "Mengadaptasi pola pengulangan konsep & gradasi kesulitan ala Kumon...",
+  "Mengadaptasi pola pengulangan konsep & gradasi kesulitan secara sistematis...",
   "Menyusun tahapan pengerjaan sistematis (step-by-step mastery)...",
   "Merancang soal cerita aplikatif konseptual dari Kelas 1 s.d. 12...",
   "Mempersiapkan kunci jawaban dengan analisis logika & strategi pengerjaan..."
@@ -279,7 +279,7 @@ export default function App() {
         .replace(/__+/g, "_")
         .replace(/^_+|_+$/g, "");
     };
-    const title = sanitizeFilename(activeWorksheet.level);
+    const title = `Lembar_Kerja_${sanitizeFilename(activeWorksheet.level)}`;
     
     // Construct HTML string with KaTeX and Tailwind support
     const htmlContent = `<!DOCTYPE html>
@@ -730,7 +730,7 @@ export default function App() {
                 <button
                   onClick={() => setShowDownloadModal(true)}
                   className="flex items-center gap-1.5 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-extrabold text-xs transition-all cursor-pointer shadow-sm"
-                  title="Unduh Lembar Kerja sebagai File HTML Kumon-Style"
+                  title="Unduh Lembar Kerja sebagai File HTML Bergradasi"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Unduh HTML

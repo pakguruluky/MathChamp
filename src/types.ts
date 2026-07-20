@@ -175,7 +175,7 @@ export const SUGGESTED_TOPICS: Record<string, string[]> = {
     "Penalaran Kuantitatif UTBK",
     "Soal Kecukupan Data (Data Sufficiency)",
     "Limit & Turunan Trigonometri UTBK",
-    "Kalkulus Lanjutan (Kumon Level N/O)",
+    "Kalkulus Lanjutan (Tingkat N/O)",
     "Induksi Matematika & Deret Tak Hingga",
     "Vektor & Matriks TKA"
   ]
