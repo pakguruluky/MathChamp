@@ -17,15 +17,15 @@ const ai = new GoogleGenAI({
   }
 });
 
-// Helper prompt to get accurate grade mapping and CPA constraints for Kumon-style TKA
+// Helper prompt to get accurate grade mapping and CPA constraints for Graded TKA
 function getLevelGuidelines(levelName: string): string {
   const norm = levelName.toLowerCase();
   
   if (norm.includes("kelas 1 sd") || norm.includes("kelas 2 sd")) {
-    return "Fokus: Tingkat Dasar (SD Kelas 1-2 / Level A-B). Latih kemampuan berhitung aritmatika dasar penjumlahan dan pengurangan bergradasi (seperti metode Kumon, mulai dari penambahan +1, +2, +3 secara beruntun sampai penjumlahan bersusun). Soal cerita kontekstual sederhana.";
+    return "Fokus: Tingkat Dasar (SD Kelas 1-2 / Level A-B). Latih kemampuan berhitung aritmatika dasar penjumlahan dan pengurangan bergradasi (mulai dari penambahan +1, +2, +3 secara beruntun sampai penjumlahan bersusun). Soal cerita kontekstual sederhana.";
   }
   if (norm.includes("kelas 3 sd") || norm.includes("kelas 4 sd")) {
-    return "Fokus: Tingkat Menengah (SD Kelas 3-4 / Level C-D). Latih perkalian bersusun, pembagian dengan sisa, pengenalan pecahan biasa/campuran, desimal dasar, dan FPB/KPK sederhana. Gunakan metode piktorial dan model langkah-demi-langkah Kumon.";
+    return "Fokus: Tingkat Menengah (SD Kelas 3-4 / Level C-D). Latih perkalian bersusun, pembagian dengan sisa, pengenalan pecahan biasa/campuran, desimal dasar, dan FPB/KPK sederhana. Gunakan metode piktorial dan model langkah-demi-langkah sistematis.";
   }
   if (norm.includes("kelas 5 sd") || norm.includes("kelas 6 sd")) {
     return "Fokus: Tingkat Lanjut (SD Kelas 5-6 / Level E-F). Operasi pecahan kompleks, persentase, perbandingan rasio, bilangan negatif, aljabar satu variabel, rata-rata, jarak, dan kecepatan.";
@@ -40,7 +40,7 @@ function getLevelGuidelines(levelName: string): string {
     return "Fokus: TKA UTBK & Heuristics Tingkat Tinggi. Soal penalaran kuantitatif UTBK, analisis kecukupan data (data sufficiency), limit trigonometri, kalkulus lanjutan (integrasi parsial, persamaan diferensial dasar), induksi matematika, dan pembuktian logika.";
   }
   
-  return "Terapkan prinsip gradasi bertahap mirip metode Kumon (dari mudah ke menantang secara berurutan) dan format Tes Kemampuan Akademik (TKA) yang menuntut pemahaman konseptual mendalam.";
+  return "Terapkan prinsip gradasi bertahap secara sistematis (dari mudah ke menantang secara berurutan) dan format Tes Kemampuan Akademik (TKA) yang menuntut pemahaman konseptual mendalam.";
 }
 
 // REST API for math generating
@@ -55,9 +55,9 @@ app.post("/api/generate", async (req, res) => {
     const questionCount = Math.min(Math.max(Number(count) || 1, 1), 10);
     const guidelines = getLevelGuidelines(level);
 
-    const systemInstruction = `Anda adalah "GenZi Academy TKA & Kumon Math Problem Generator Engine". Tugas utama Anda adalah menghasilkan lembar kerja matematika berdasarkan Kurikulum Nasional (SD, SMP, SMA Kelas 1 s.d. 12) yang bergradasi sistematis mirip metode Kumon dan menguji Tes Kemampuan Akademik (TKA).
+    const systemInstruction = `Anda adalah "GenZi Academy TKA Math Problem Generator Engine". Tugas utama Anda adalah menghasilkan lembar kerja matematika berdasarkan Kurikulum Nasional (SD, SMP, SMA Kelas 1 s.d. 12) yang bergradasi sistematis dan menguji Tes Kemampuan Akademik (TKA).
 
-METODOLOGI BELAJAR & GRADASI KUMON-STYLE:
+METODOLOGI BELAJAR & GRADASI SISTEMATIS:
 1. Gradasi Sistematis: Soal harus dirancang dari tingkat kemudahan bertahap (step-by-step) sehingga siswa merasakan progres yang mulus (easy-to-hard).
 2. Konseptual & TKA (HOTS): Hindari soal ingatan hafalan belaka. Fokuskan pada pemecahan masalah (Problem Solving), analisis matematika logis, dan penalaran tingkat tinggi (High-Order Thinking Skills).
 3. Pendekatan CPA & Visual: Berikan deskripsi skenario visual atau panduan representasi piktorial konkret yang sangat jelas di atribut "visualScenario" untuk memandu visualisasi.
@@ -74,7 +74,7 @@ Bahasa yang digunakan harus bahasa Indonesia yang bersahabat, edukatif, dan insp
 
 Berikan output dalam struktur JSON yang ditentukan secara tepat.`;
 
-    const userPrompt = `Generate a TKA Kumon-Style Math Worksheet for Level: "${level}", Topic: "${topic}", containing exactly ${questionCount} problems. Ensure the problems follow the progressive step-by-step gradations.`;
+    const userPrompt = `Generate a TKA Graded Math Worksheet for Level: "${level}", Topic: "${topic}", containing exactly ${questionCount} problems. Ensure the problems follow the progressive step-by-step gradations.`;
 
     const response = await ai.models.generateContent({
       model: "gemini-3.5-flash",
@@ -93,7 +93,7 @@ Berikan output dalam struktur JSON yang ditentukan secara tepat.`;
             instructions: { type: Type.STRING, description: "Instruksi pengerjaan lembar kerja bagi siswa" },
             problems: {
               type: Type.ARRAY,
-              description: "Daftar soal matematika TKA Kumon-style",
+              description: "Daftar soal matematika TKA Bergradasi",
               items: {
                 type: Type.OBJECT,
                 required: ["id", "question", "visualScenario", "solutionAnalysis", "solutionStrategy", "finalAnswer"],

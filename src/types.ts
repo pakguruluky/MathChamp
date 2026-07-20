@@ -134,8 +134,8 @@ export const CHAMPS_LEVELS: LevelDetail[] = [
     competencies: ["Limit Trigonometri", "Kalkulus Lanjut", "Vektor & Aljabar Linear"]
   },
   {
-    id: "Kumon Level M-O (Calculus)",
-    name: "Kumon Level M-O (Calculus)",
+    id: "Tingkat M-O (Calculus)",
+    name: "Tingkat M-O (Calculus)",
     track: "Heuristics & UTBK",
     description: "Deret tak hingga, limit fungsi kompleks, persamaan diferensial, kalkulus lanjutan.",
     competencies: ["Persamaan Diferensial", "Deret Tak Hingga", "Induksi Matematika"]

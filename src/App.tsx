@@ -94,7 +94,6 @@ export default function App() {
   const [copied, setCopied] = useState(false);
   const [showPrintGuide, setShowPrintGuide] = useState(false);
   const [showDownloadModal, setShowDownloadModal] = useState(false);
-  const [includeSolutionsInDownload, setIncludeSolutionsInDownload] = useState(true);
 
   // Load history from LocalStorage
   useEffect(() => {
@@ -327,7 +326,7 @@ export default function App() {
   <!-- Interactive top action bar (hidden on print) -->
   <div class="no-print max-w-4xl mx-auto mb-6 bg-blue-600 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between items-center gap-4">
     <div>
-      <h2 class="font-bold text-sm">Pratinjau Lembar Kerja Kumon-Style</h2>
+      <h2 class="font-bold text-sm">Pratinjau Lembar Kerja Bergradasi</h2>
       <p class="text-xs opacity-80">Berkas HTML Mandiri (Bisa dibuka offline di laptop/tablet/HP & dicetak)</p>
     </div>
     <button onclick="window.print()" class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-extrabold text-xs px-4 py-2 rounded-xl shadow transition-all cursor-pointer">
@@ -338,7 +337,7 @@ export default function App() {
   <!-- MAIN WORKSHEET CONTAINER -->
   <div class="worksheet-container max-w-4xl mx-auto bg-white border border-slate-200 rounded-3xl shadow-lg p-8 md:p-12 space-y-8">
     
-    <!-- KUMON STYLE HEADER -->
+    <!-- HEADER -->
     <div class="border-b-4 border-double border-slate-300 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div>
         <div class="flex items-center gap-2 mb-2">
@@ -349,7 +348,7 @@ export default function App() {
             ${activeWorksheet.level}
           </span>
         </div>
-        <h1 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">KUMON-STYLE MATH WORKSHEET</h1>
+        <h1 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">MATH WORKSHEET</h1>
         <p class="text-xs text-slate-500 mt-0.5">Topik: <span class="text-blue-600 font-extrabold">${activeWorksheet.topic}</span></p>
       </div>
 
@@ -405,7 +404,7 @@ export default function App() {
             </div>
             ` : ''}
 
-            <!-- Kumon-Style Final Answer Entry Box -->
+            <!-- Final Answer Entry Box -->
             <div class="flex justify-end pt-2">
               <div class="flex items-center gap-2">
                 <span class="text-[10px] uppercase font-bold text-slate-400 font-mono">Jawaban Akhir:</span>
@@ -428,51 +427,6 @@ export default function App() {
 
   </div>
 
-  <!-- ANSWER KEYS SECTION (IF SELECTED) -->
-  ${includeSolutionsInDownload ? `
-  <div class="page-break worksheet-container max-w-4xl mx-auto bg-white border border-slate-200 rounded-3xl shadow-lg p-8 md:p-12 space-y-8 mt-8">
-    <div class="border-b-4 border-double border-slate-300 pb-6">
-      <span class="text-[10px] font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-        Kunci Jawaban Guru
-      </span>
-      <h1 class="text-xl md:text-2xl font-black text-slate-900 mt-2">KUNCI JAWABAN & SOLUSI HEURISTIK</h1>
-      <p class="text-xs text-slate-500">Tingkat: \${activeWorksheet.level} | Topik: \${activeWorksheet.topic}</p>
-    </div>
-
-    <div class="space-y-6">
-      \${activeWorksheet.problems.map((p, idx) => \`
-      <div class="p-5 bg-amber-50/30 rounded-2xl border border-amber-200/70 text-xs">
-        <h3 class="font-bold text-sm text-amber-900 mb-2">Penyelesaian Soal No. \${idx + 1}</h3>
-        <div class="space-y-3">
-          <div>
-            <span class="font-extrabold text-amber-800 uppercase text-[9px] block">Analisis Masalah:</span>
-            <p class="text-slate-700 leading-relaxed mt-0.5">\${p.solutionAnalysis}</p>
-          </div>
-          <div>
-            <span class="font-extrabold text-amber-800 uppercase text-[9px] block">Langkah-Langkah:</span>
-            <ol class="list-decimal pl-4 mt-1 space-y-1 text-slate-600">
-              \${p.solutionStrategy.map(step => \`<li class="leading-relaxed">\${step}</li>\`).join('')}
-            </ol>
-          </div>
-          <div class="pt-2 border-t border-amber-200/40 flex justify-between items-center">
-            <span class="font-bold text-amber-950 uppercase text-[9px]">Jawaban Akhir:</span>
-            <span class="font-mono font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-0.5 rounded">
-              \${p.finalAnswer}
-            </span>
-          </div>
-        </div>
-      </div>
-      \`).join('')}
-    </div>
-
-    <!-- FOOTER COPYRIGHT -->
-    <div class="pt-6 border-t-2 border-slate-200 flex justify-between items-center text-[10px] text-slate-400 font-semibold font-mono">
-      <span>GenZi Academy Math Champs © 2026</span>
-      <span>Kunci Jawaban Rahasia Guru</span>
-    </div>
-  </div>
-  ` : ''}
-
 </body>
 </html>`;
 
@@ -480,7 +434,7 @@ export default function App() {
     const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8;" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.setAttribute("download", `\${title}.html`);
+    link.setAttribute("download", `${title}.html`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -987,7 +941,7 @@ export default function App() {
                 </div>
                 <div>
                   <h3 className="font-extrabold text-slate-900 text-lg leading-tight">Unduh Lembar Kerja HTML</h3>
-                  <p className="text-xs text-slate-400 font-medium font-mono uppercase tracking-wider mt-0.5">Kumon-Style Export</p>
+                  <p className="text-xs text-slate-400 font-medium font-mono uppercase tracking-wider mt-0.5">HTML Export</p>
                 </div>
               </div>
 
@@ -1002,24 +956,8 @@ export default function App() {
                   <ul className="list-disc pl-4 space-y-1 text-slate-600 text-[11px]">
                     <li><strong>Akses Offline:</strong> Siswa dapat membuka berkas di laptop, HP, atau tablet kapan saja tanpa koneksi internet.</li>
                     <li><strong>Format Sempurna:</strong> Menggunakan pustaka <em>KaTeX</em> premium sehingga rumus matematika dirender dengan rapi dan tajam.</li>
-                    <li><strong>Siap Cetak:</strong> Memiliki tata letak Kumon-style yang dioptimalkan untuk dicetak langsung lewat browser.</li>
+                    <li><strong>Siap Cetak:</strong> Memiliki tata letak bergradasi yang dioptimalkan untuk dicetak langsung lewat browser.</li>
                   </ul>
-                </div>
-
-                {/* Download Options */}
-                <div className="pt-2">
-                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={includeSolutionsInDownload}
-                      onChange={(e) => setIncludeSolutionsInDownload(e.target.checked)}
-                      className="w-4.5 h-4.5 text-blue-600 border-slate-300 rounded focus:ring-blue-500 mt-0.5 cursor-pointer"
-                    />
-                    <div>
-                      <span className="block font-bold text-slate-800 text-xs">Sertakan Kunci Jawaban Guru</span>
-                      <span className="text-slate-400 text-[10px] block leading-none mt-0.5">Jawaban & analisis akan diletakkan pada halaman terpisah di bagian akhir.</span>
-                    </div>
-                  </label>
                 </div>
               </div>
 
