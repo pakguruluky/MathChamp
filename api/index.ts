@@ -17,33 +17,30 @@ const ai = new GoogleGenAI({
   }
 });
 
-// Helper prompt to get accurate grade mapping and CPA constraints for Singapore Math
+// Helper prompt to get accurate grade mapping and CPA constraints for Kumon-style TKA
 function getLevelGuidelines(levelName: string): string {
   const norm = levelName.toLowerCase();
   
-  if (norm.includes("primary 1")) {
-    return "Fokus (Primary 1): Fondasi dasar CPA (Concrete-Pictorial-Abstract). Gunakan objek konkret sehari-hari (kelereng, buah, balon, kelinci). Operasi hitung penjumlahan & pengurangan dasar di bawah 100 (utamakan di bawah 20 untuk latihan mental awal). Buat deskripsi gambar/konteks piktorial yang kaya di atribut 'visualScenario'.";
+  if (norm.includes("kelas 1 sd") || norm.includes("kelas 2 sd")) {
+    return "Fokus: Tingkat Dasar (SD Kelas 1-2 / Level A-B). Latih kemampuan berhitung aritmatika dasar penjumlahan dan pengurangan bergradasi (seperti metode Kumon, mulai dari penambahan +1, +2, +3 secara beruntun sampai penjumlahan bersusun). Soal cerita kontekstual sederhana.";
   }
-  if (norm.includes("primary 2")) {
-    return "Fokus (Primary 2): Pengenalan awal Model Batang (Part-Whole Bar Model) dan Model Perbandingan (Comparison Bar Model). Konsep perkalian & pembagian perkalian 2, 3, 4, 5, dan 10. Pecahan dasar secara visual. Soal cerita 2-langkah dengan visualisasi batang sederhana.";
+  if (norm.includes("kelas 3 sd") || norm.includes("kelas 4 sd")) {
+    return "Fokus: Tingkat Menengah (SD Kelas 3-4 / Level C-D). Latih perkalian bersusun, pembagian dengan sisa, pengenalan pecahan biasa/campuran, desimal dasar, dan FPB/KPK sederhana. Gunakan metode piktorial dan model langkah-demi-langkah Kumon.";
   }
-  if (norm.includes("primary 3")) {
-    return "Fokus (Primary 3): Model Batang multi-langkah (Multi-step Bar Modeling). Perkalian & pembagian angka 6, 7, 8, dan 9. Analisis durasi waktu, panjang, massa, dan volume cairan. Pengenalan sudut siku-siku, luas dan keliling persegi panjang.";
+  if (norm.includes("kelas 5 sd") || norm.includes("kelas 6 sd")) {
+    return "Fokus: Tingkat Lanjut (SD Kelas 5-6 / Level E-F). Operasi pecahan kompleks, persentase, perbandingan rasio, bilangan negatif, aljabar satu variabel, rata-rata, jarak, dan kecepatan.";
   }
-  if (norm.includes("primary 4")) {
-    return "Fokus (Primary 4): Faktor & Kelipatan (KPK & FPB), bilangan bulat hingga 100.000, pecahan campuran, desimal, simetri, dan teselasi. Utamakan penggunaan metode Heuristik dasar seperti menggambar diagram (Model Batang Perbandingan kompleks) atau Working Backwards.";
+  if (norm.includes("smp")) {
+    return "Fokus: Sekolah Menengah Pertama (SMP Kelas 7-9 / Level G-I). Aljabar dasar, penyederhanaan ekspresi, Persamaan Linear Satu Variabel (PLSV), Sistem Persamaan Linear Dua Variabel (SPLDV), relasi fungsi, teorema Pythagoras, serta persamaan/fungsi kuadrat.";
   }
-  if (norm.includes("primary 5")) {
-    return "Fokus (Primary 5): Penggunaan Rasio (Ratio) 2 & 3 kuantitas, Persentase (diskon, pajak, bunga), Rata-rata (Average), perkalian & pembagian pecahan kompleks, serta luas segitiga dan volume kubus/balok.";
+  if (norm.includes("sma")) {
+    return "Fokus: Sekolah Menengah Atas (SMA Kelas 10-12 / Level J-L). Eksponen, logaritma, persamaan nilai mutlak, trigonometri, barisan dan deret, limit fungsi aljabar, turunan (diferensial), integral aljabar, dan geometri dimensi tiga (3D).";
   }
-  if (norm.includes("primary 6")) {
-    return "Fokus (Primary 6): Konseptualisasi Aljabar dasar (menyederhanakan aljabar, mensubstitusi variabel), kecepatan (speed, average speed, berpapasan, menyusul), lingkaran (luas & keliling), sudut dalam trapezium/belah ketupat, serta interpretasi diagram lingkaran (Pie Charts).";
-  }
-  if (norm.includes("heuristics") || norm.includes("olympiad")) {
-    return "Fokus (Heuristics & Olympiad): Strategi pemecahan masalah non-rutin tingkat tinggi. Terapkan metode heuristik tingkat tinggi seperti: Supposition Method (Pengandaian/Asumsi), Constant Difference/Selisih Tetap (Model Sebelum-Sesudah), Excess & Shortage (Kelebihan & Kekurangan), Pigeonhole Principle, atau Aritmatika Modulo Siklus.";
+  if (norm.includes("utbk") || norm.includes("heuristics") || norm.includes("kumon")) {
+    return "Fokus: TKA UTBK & Heuristics Tingkat Tinggi. Soal penalaran kuantitatif UTBK, analisis kecukupan data (data sufficiency), limit trigonometri, kalkulus lanjutan (integrasi parsial, persamaan diferensial dasar), induksi matematika, dan pembuktian logika.";
   }
   
-  return "Terapkan prinsip kurikulum Matematika Singapura dengan fokus kuat pada pemecahan masalah (Problem Solving), CPA (Concrete-Pictorial-Abstract), dan Model Batang (Bar Modeling).";
+  return "Terapkan prinsip gradasi bertahap mirip metode Kumon (dari mudah ke menantang secara berurutan) dan format Tes Kemampuan Akademik (TKA) yang menuntut pemahaman konseptual mendalam.";
 }
 
 // REST API for math generating
@@ -58,13 +55,12 @@ app.post("/api/generate", async (req, res) => {
     const questionCount = Math.min(Math.max(Number(count) || 1, 1), 10);
     const guidelines = getLevelGuidelines(level);
 
-    const systemInstruction = `Anda adalah "Ruangguru Singapore Math Champs Problem Generator Engine". Tugas utama Anda adalah menghasilkan lembar kerja matematika berdasarkan Kurikulum Matematika Singapura (Singapore Math Curriculum) yang menekankan pemahaman konsep yang mendalam dan penalaran tinggi.
+    const systemInstruction = `Anda adalah "GenZi Academy TKA & Kumon Math Problem Generator Engine". Tugas utama Anda adalah menghasilkan lembar kerja matematika berdasarkan Kurikulum Nasional (SD, SMP, SMA Kelas 1 s.d. 12) yang bergradasi sistematis mirip metode Kumon dan menguji Tes Kemampuan Akademik (TKA).
 
-METODOLOGI BELAJAR SINGAPORE MATH:
-1. Pendekatan CPA (Concrete-Pictorial-Abstract): Soal harus memicu visualisasi konkret dan piktorial sebelum rumus abstrak. Berikan instruksi diagram visualisasi model batang (Bar Modeling) yang sangat jelas di atribut "visualScenario" sehingga guru dapat dengan mudah menggambarkannya di papan tulis.
-2. Model Batang (Bar Modeling): Sangat ditekankan! Rancang soal cerita (Word Problems) yang melatih anak memecahkan masalah menggunakan Model Batang Part-Whole (Bagian-Keseluruhan) atau Comparison (Perbandingan).
-3. Strategi Heuristik: Integrasikan metode-metode seperti Model Sebelum-Sesudah (Before-After Model), Selisih Konstan (Constant Difference), Asumsi/Pengandaian (Supposition), Kerja Mundur (Working Backwards), dan Pola Siklus jika sesuai materi.
-4. Karakteristik Soal: Utamakan soal cerita konseptual, eksploratif, teka-teki logika yang melatih pemahaman kritis. Hindari soal perhitungan monoton tanpa cerita/konteks nyata.
+METODOLOGI BELAJAR & GRADASI KUMON-STYLE:
+1. Gradasi Sistematis: Soal harus dirancang dari tingkat kemudahan bertahap (step-by-step) sehingga siswa merasakan progres yang mulus (easy-to-hard).
+2. Konseptual & TKA (HOTS): Hindari soal ingatan hafalan belaka. Fokuskan pada pemecahan masalah (Problem Solving), analisis matematika logis, dan penalaran tingkat tinggi (High-Order Thinking Skills).
+3. Pendekatan CPA & Visual: Berikan deskripsi skenario visual atau panduan representasi piktorial konkret yang sangat jelas di atribut "visualScenario" untuk memandu visualisasi.
 
 Berikut adalah Panduan Khusus untuk Level yang diminta (${level}):
 ${guidelines}
@@ -74,11 +70,11 @@ JUMLAH SOAL: ${questionCount} soal.
 CATATAN TAMBAHAN DARI GURU (Bila ada, wajib patuhi instruksi ini): ${customPrompt || "Tidak ada catatan tambahan."}
 
 Format penulisan rumus matematika WAJIB menggunakan format LaTeX seperti $A + B = 15$ atau $\\frac{1}{2}$ agar rapi saat dirender di klien.
-Bahasa yang digunakan harus bahasa Indonesia yang ramah anak, edukatif, dan inspiratif. Gunakan nama karakter lokal yang asyik seperti Ali, Ben, Cika, Dafa, Lulu, Kiko si katak, dll.
+Bahasa yang digunakan harus bahasa Indonesia yang bersahabat, edukatif, dan inspiratif. Gunakan nama karakter lokal yang asyik seperti Ali, Ben, Cika, Dafa, Lulu, Kiko, dll.
 
 Berikan output dalam struktur JSON yang ditentukan secara tepat.`;
 
-    const userPrompt = `Generate a Singapore Math Worksheet for Level: "${level}", Topic: "${topic}", containing exactly ${questionCount} problems. Make sure the problems strictly follow the Singapore Math CPA, Bar Modeling, and heuristic constraints.`;
+    const userPrompt = `Generate a TKA Kumon-Style Math Worksheet for Level: "${level}", Topic: "${topic}", containing exactly ${questionCount} problems. Ensure the problems follow the progressive step-by-step gradations.`;
 
     const response = await ai.models.generateContent({
       model: "gemini-3.5-flash",
@@ -91,25 +87,25 @@ Berikan output dalam struktur JSON yang ditentukan secara tepat.`;
           type: Type.OBJECT,
           required: ["level", "topic", "competency", "instructions", "problems"],
           properties: {
-            level: { type: Type.STRING, description: "Level name, e.g. Primary 3 (Foundation)" },
-            topic: { type: Type.STRING, description: "Topic name, e.g. Model Drawing: Part-Whole Model" },
-            competency: { type: Type.STRING, description: "Fokus kompetensi berpikir kritis Singapura yang diuji, misal: Multi-step Bar Modeling & Logika Fraksional" },
+            level: { type: Type.STRING, description: "Level name, e.g. Kelas 3 SD (Level C)" },
+            topic: { type: Type.STRING, description: "Topic name, e.g. Perkalian & Pembagian dasar" },
+            competency: { type: Type.STRING, description: "Fokus kompetensi berpikir kritis yang diuji, misal: Perkalian bersusun & pembagian bersisa" },
             instructions: { type: Type.STRING, description: "Instruksi pengerjaan lembar kerja bagi siswa" },
             problems: {
               type: Type.ARRAY,
-              description: "Daftar soal matematika Singapura",
+              description: "Daftar soal matematika TKA Kumon-style",
               items: {
                 type: Type.OBJECT,
                 required: ["id", "question", "visualScenario", "solutionAnalysis", "solutionStrategy", "finalAnswer"],
                 properties: {
                   id: { type: Type.STRING, description: "ID soal, mulai dari '1'" },
-                  question: { type: Type.STRING, description: "Teks pertanyaan matematika lengkap dengan konteks cerita menarik khas Singapore Math, dan format LaTeX untuk rumus" },
-                  visualScenario: { type: Type.STRING, description: "Deskripsi diagram model batang (Bar Model) atau skenario visual konkret (CPA) yang mendalam untuk memandu siswa menggambar model." },
+                  question: { type: Type.STRING, description: "Teks pertanyaan matematika lengkap dengan konteks cerita menarik, dan format LaTeX untuk rumus" },
+                  visualScenario: { type: Type.STRING, description: "Deskripsi skenario visual, ilustrasi konkret, atau diagram piktorial untuk memandu pemahaman murid." },
                   solutionAnalysis: { type: Type.STRING, description: "Analisis masalah dalam bahasa Indonesia yang membedah soal cerita/heuristik tersebut" },
                   solutionStrategy: {
                     type: Type.ARRAY,
                     items: { type: Type.STRING },
-                    description: "Langkah demi langkah detail penyelesaian matematika (misal mendefinisikan unit/bagian) hingga menemukan jawaban"
+                    description: "Langkah demi langkah detail penyelesaian matematika hingga menemukan jawaban akhir secara bergradasi"
                   },
                   finalAnswer: { type: Type.STRING, description: "Jawaban Akhir yang singkat, padat, dan jelas" }
                 }

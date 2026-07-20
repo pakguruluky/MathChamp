@@ -17,7 +17,7 @@ export default function WorksheetHeader({ worksheet }: WorksheetHeaderProps) {
         <div>
           <div className="flex items-center gap-2 mb-2">
             <span className="flex items-center gap-1 text-xs font-bold bg-blue-600 text-white px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
-              <GraduationCap className="w-3.5 h-3.5" /> Ruangguru Math Champs
+              <GraduationCap className="w-3.5 h-3.5" /> GenZi Academy Math Champs © 2026
             </span>
             <span className="inline-block text-xs font-bold bg-amber-500/10 text-amber-800 px-2.5 py-1 rounded-full uppercase tracking-wider border border-amber-200/50">
               {worksheet.level}

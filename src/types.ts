@@ -22,167 +22,161 @@ export interface Worksheet {
 export interface LevelDetail {
   id: string;
   name: string;
-  track: "Primary 1-2" | "Primary 3-4" | "Primary 5-6" | "Heuristics";
+  track: "SD (Kelas 1-6)" | "SMP (Kelas 7-9)" | "SMA (Kelas 10-12)" | "Heuristics & UTBK";
   description: string;
   competencies: string[];
 }
 
 export const CHAMPS_LEVELS: LevelDetail[] = [
-  // Primary 1-2 (Lower Primary)
+  // SD (Kelas 1-6)
   {
-    id: "Primary 1 (Foundation)",
-    name: "Primary 1 (Foundation)",
-    track: "Primary 1-2",
-    description: "Fondasi dasar representasi angka (CPA), pengenalan konsep penambahan & pengurangan visual.",
-    competencies: ["Representasi Konkret-Piktorial", "Penjumlahan dasar (<20)", "Pola Bentuk Geometri"]
+    id: "Kelas 1 SD (Level A)",
+    name: "Kelas 1 SD (Level A)",
+    track: "SD (Kelas 1-6)",
+    description: "Fondasi Angka & Penjumlahan/Pengurangan dasar (<100) secara bertahap.",
+    competencies: ["Aritmatika Dasar", "Penjumlahan < 20", "Pola Bilangan Cacah"]
   },
   {
-    id: "Primary 1 (Advanced)",
-    name: "Primary 1 (Advanced)",
-    track: "Primary 1-2",
-    description: "Pola angka lanjutan, logika koin & mata uang dasar, membandingkan panjang & berat secara komparatif.",
-    competencies: ["Logika Bilangan Kompleks", "Pengukuran Komparatif", "Pola Grafik Gambar"]
+    id: "Kelas 2 SD (Level B)",
+    name: "Kelas 2 SD (Level B)",
+    track: "SD (Kelas 1-6)",
+    description: "Penjumlahan & Pengurangan bersusun, pengenalan perkalian dan pembagian dasar.",
+    competencies: ["Penjumlahan Bersusun", "Perkalian Dasar", "Pengenalan Pecahan"]
   },
   {
-    id: "Primary 2 (Foundation)",
-    name: "Primary 2 (Foundation)",
-    track: "Primary 1-2",
-    description: "Konsep perkalian & pembagian dasar, model batang bagian-keseluruhan (Part-Whole Bar Model).",
-    competencies: ["Part-Whole Bar Model", "Perkalian Dasar (2,3,4,5,10)", "Representasi Pecahan Sederhana"]
+    id: "Kelas 3 SD (Level C)",
+    name: "Kelas 3 SD (Level C)",
+    track: "SD (Kelas 1-6)",
+    description: "Perkalian bersusun, pembagian dengan sisa, dan pemodelan pecahan sederhana.",
+    competencies: ["Perkalian Bersusun", "Pembagian Bersisa", "Model Batang Dasar"]
   },
   {
-    id: "Primary 2 (Advanced)",
-    name: "Primary 2 (Advanced)",
-    track: "Primary 1-2",
-    description: "Model batang perbandingan (Comparison Bar Model), logika transfer kuantitas, pecahan komparatif.",
-    competencies: ["Comparison Bar Model", "Logika Pengelompokan", "Pecahan Lebih Besar/Kecil"]
-  },
-
-  // Primary 3-4 (Middle Primary)
-  {
-    id: "Primary 3 (Foundation)",
-    name: "Primary 3 (Foundation)",
-    track: "Primary 3-4",
-    description: "Operasi perkalian/pembagian multi-digit, model perbandingan 2-langkah, kalkulasi waktu & berat.",
-    competencies: ["Multi-step Bar Modeling", "Perkalian 6,7,8,9", "Analisis Waktu & Volume"]
+    id: "Kelas 4 SD (Level D)",
+    name: "Kelas 4 SD (Level D)",
+    track: "SD (Kelas 1-6)",
+    description: "Pecahan biasa/campuran, desimal, operasi hitung empat angka, FPB & KPK dasar.",
+    competencies: ["Operasi Pecahan", "Kalkulasi Desimal", "FPB & KPK"]
   },
   {
-    id: "Primary 3 (Advanced)",
-    name: "Primary 3 (Advanced)",
-    track: "Primary 3-4",
-    description: "Pengenalan sudut, analisis keliling & luas persegi, perbandingan pecahan dengan penyebut berbeda.",
-    competencies: ["Luas & Keliling", "Sudut Siku-siku & Logika", "Pecahan Senilai"]
+    id: "Kelas 5 SD (Level E)",
+    name: "Kelas 5 SD (Level E)",
+    track: "SD (Kelas 1-6)",
+    description: "Operasi pecahan kompleks, desimal tingkat lanjut, persentase, dan rasio dasar.",
+    competencies: ["Pecahan Kompleks", "Persentase & Rasio", "Volume Bangun Ruang"]
   },
   {
-    id: "Primary 4 (Foundation)",
-    name: "Primary 4 (Foundation)",
-    track: "Primary 3-4",
-    description: "Faktor & kelipatan (KPK/FPB), bilangan bulat hingga 100,000, pecahan campuran & desimal dasar.",
-    competencies: ["Faktor & Kelipatan", "Konversi Desimal & Pecahan", "Arah Kompas & Sudut Putar"]
-  },
-  {
-    id: "Primary 4 (Advanced)",
-    name: "Primary 4 (Advanced)",
-    track: "Primary 3-4",
-    description: "Metode heuristik tingkat menengah (Assumption, Working Backwards, Simetri & Teselasi).",
-    competencies: ["Metode Asumsi", "Analisis Simetri & Teselasi", "Pola Geometri Berulang"]
+    id: "Kelas 6 SD (Level F)",
+    name: "Kelas 6 SD (Level F)",
+    track: "SD (Kelas 1-6)",
+    description: "Bilangan negatif, aljabar satu variabel, operasi hitung campuran, rata-rata & kecepatan.",
+    competencies: ["Bilangan Negatif", "Aljabar Satu Variabel", "Kecepatan & Rata-rata"]
   },
 
-  // Primary 5-6 (Upper Primary)
+  // SMP (Kelas 7-9)
   {
-    id: "Primary 5 (Foundation)",
-    name: "Primary 5 (Foundation)",
-    track: "Primary 5-6",
-    description: "Operasi pecahan kompleks, pengenalan Rasio (Rasio 2 & 3 kuantitas), area segitiga & volume balok.",
-    competencies: ["Rasio & Perbandingan", "Operasi Pecahan Tingkat Tinggi", "Volume Kubus & Balok"]
+    id: "Kelas 7 SMP (Level G)",
+    name: "Kelas 7 SMP (Level G)",
+    track: "SMP (Kelas 7-9)",
+    description: "Penyederhanaan ekspresi aljabar, persamaan & pertidaksamaan linear satu variabel.",
+    competencies: ["Penyederhanaan Aljabar", "PLSV & PtLSV", "Aritmatika Sosial"]
   },
   {
-    id: "Primary 5 (Advanced)",
-    name: "Primary 5 (Advanced)",
-    track: "Primary 5-6",
-    description: "Persentase & diskon, rata-rata (Average) gabungan, sudut pada segitiga & jajaran genjang.",
-    competencies: ["Logika Persentase & Rata-rata", "Analisis Sudut Geometri", "Rate & Tarif Berjenjang"]
+    id: "Kelas 8 SMP (Level H)",
+    name: "Kelas 8 SMP (Level H)",
+    track: "SMP (Kelas 7-9)",
+    description: "Sistem Persamaan Linear Dua Variabel (SPLDV), relasi fungsi, teorema Pythagoras.",
+    competencies: ["SPLDV", "Relasi & Fungsi", "Teorema Pythagoras"]
   },
   {
-    id: "Primary 6 (Foundation)",
-    name: "Primary 6 (Foundation)",
-    track: "Primary 5-6",
-    description: "Pengenalan Aljabar dasar (menyederhanakan & mengevaluasi ekspresi), lingkaran (keliling & luas).",
-    competencies: ["Konseptualisasi Aljabar", "Luas & Keliling Lingkaran", "Nets Bangun Ruang"]
-  },
-  {
-    id: "Primary 6 (Advanced)",
-    name: "Primary 6 (Advanced)",
-    track: "Primary 5-6",
-    description: "Masalah kecepatan, jarak, & waktu (Kecepatan Rata-rata, Berpapasan, Menyusul), analisis diagram lingkaran.",
-    competencies: ["Kecepatan & Gerak", "Geometri Sudut Kompleks", "Analisis Pie Chart"]
+    id: "Kelas 9 SMP (Level I)",
+    name: "Kelas 9 SMP (Level I)",
+    track: "SMP (Kelas 7-9)",
+    description: "Persamaan & fungsi kuadrat, pemfaktoran aljabar, kesebangunan geometri, peluang dasar.",
+    competencies: ["Persamaan Kuadrat", "Kesebangunan Geometri", "Peluang Dasar"]
   },
 
-  // Heuristics (Olympiad & Problem Solving)
+  // SMA (Kelas 10-12)
   {
-    id: "Heuristics: Model Drawing",
-    name: "Heuristics: Model Drawing",
-    track: "Heuristics",
-    description: "Penerapan model batang tingkat tinggi (Equal Stage, Sebelum-Sesudah, Selisih Konstan).",
-    competencies: ["Model Sebelum-Sesudah", "Selisih Konstan", "Model Nilai Satuan & Blok"]
+    id: "Kelas 10 SMA (Level J)",
+    name: "Kelas 10 SMA (Level J)",
+    track: "SMA (Kelas 10-12)",
+    description: "Eksponen & logaritma, persamaan & pertidaksamaan nilai mutlak, trigonometri, barisan/deret.",
+    competencies: ["Eksponen & Logaritma", "Nilai Mutlak", "Trigonometri Dasar"]
   },
   {
-    id: "Heuristics: Guess & Check",
-    name: "Heuristics: Guess & Check",
-    track: "Heuristics",
-    description: "Metode Supposition / Pengandaian, teka-teki logika berkaki (hewan berkaki 2 vs berkaki 4).",
-    competencies: ["Supposition Method", "Guess and Check", "Logika Kaki Hewan"]
+    id: "Kelas 11 SMA (Level K)",
+    name: "Kelas 11 SMA (Level K)",
+    track: "SMA (Kelas 10-12)",
+    description: "Fungsi komposisi & invers, geometri analitis (lingkaran), limit fungsi, turunan fungsi aljabar.",
+    competencies: ["Fungsi Komposisi/Invers", "Persamaan Lingkaran", "Limit & Turunan Fungsi"]
   },
   {
-    id: "Olympiad: Novice",
-    name: "Olympiad: Novice",
-    track: "Heuristics",
-    description: "Pola bilangan berpola, kombinatorika menyusun benda, rute terpendek (Path-Finding).",
-    competencies: ["Kombinatorika Dasar", "Pola Barisan Aritmatika", "Metode Grid Rute"]
+    id: "Kelas 12 SMA (Level L)",
+    name: "Kelas 12 SMA (Level L)",
+    track: "SMA (Kelas 10-12)",
+    description: "Integral fungsi aljabar, geometri dimensi tiga (jarak & sudut), statistika inferensial & peluang.",
+    competencies: ["Integral Aljabar", "Dimensi Tiga", "Peluang & Statistika"]
+  },
+
+  // Heuristics & UTBK
+  {
+    id: "UTBK: Penalaran Kuantitatif",
+    name: "UTBK: Penalaran Kuantitatif",
+    track: "Heuristics & UTBK",
+    description: "Pola barisan bilangan, kecukupan data (data sufficiency), logika deduktif-induktif TKA.",
+    competencies: ["Pola Bilangan Kuantitatif", "Kecukupan Data", "Logika Deduktif"]
   },
   {
-    id: "Olympiad: Intermediate",
-    name: "Olympiad: Intermediate",
-    track: "Heuristics",
-    description: "Prinsip Sarang Burung Merpati (Pigeonhole), aritmatika modulo (pola siklus berulang), logika deduktif.",
-    competencies: ["Pigeonhole Principle", "Aritmatika Modulo Siklus", "Logika Deduktif Kompetisi"]
+    id: "UTBK: Matematika IPA",
+    name: "UTBK: Matematika IPA",
+    track: "Heuristics & UTBK",
+    description: "Limit trigonometri, turunan & integral tingkat lanjut, irisan kerucut, vektor & aljabar linear.",
+    competencies: ["Limit Trigonometri", "Kalkulus Lanjut", "Vektor & Aljabar Linear"]
+  },
+  {
+    id: "Kumon Level M-O (Calculus)",
+    name: "Kumon Level M-O (Calculus)",
+    track: "Heuristics & UTBK",
+    description: "Deret tak hingga, limit fungsi kompleks, persamaan diferensial, kalkulus lanjutan.",
+    competencies: ["Persamaan Diferensial", "Deret Tak Hingga", "Induksi Matematika"]
   }
 ];
 
 export const SUGGESTED_TOPICS: Record<string, string[]> = {
-  "Primary 1-2": [
-    "Numbers to 100 & Addition/Subtraction",
-    "Model Drawing: Part-Whole Model",
-    "Model Drawing: Comparison Model",
-    "Multiplication & Division (Groups of)",
-    "Fractions & Money Introduction",
-    "Shapes, Patterns & Picture Graphs"
+  "SD (Kelas 1-6)": [
+    "Penjumlahan & Pengurangan dasar (<100)",
+    "Perkalian & Pembagian dasar",
+    "Pecahan Biasa & Campuran",
+    "Persentase & Perbandingan",
+    "Operasi Hitung Desimal",
+    "FPB & KPK Soal Cerita",
+    "Rata-rata, Jarak & Kecepatan"
   ],
-  "Primary 3-4": [
-    "Whole Numbers Word Problems (4 Operations)",
-    "Model Drawing: 2-step Comparison & Part-Whole",
-    "Factors and Multiples (GCF & LCM)",
-    "Fractions & Decimals Equivalents",
-    "Area & Perimeter Word Problems",
-    "Angles & Line Symmetry",
-    "Heuristics: Working Backwards"
+  "SMP (Kelas 7-9)": [
+    "Operasi Aljabar & Penyederhanaan",
+    "Persamaan Linear Satu Variabel (PLSV)",
+    "Sistem Persamaan Linear Dua Variabel (SPLDV)",
+    "Relasi, Fungsi & Pemetaan",
+    "Teorema Pythagoras & Geometri",
+    "Persamaan & Fungsi Kuadrat",
+    "Statistika & Peluang SMP"
   ],
-  "Primary 5-6": [
-    "Fractions & Decimals Multi-step Problems",
-    "Ratios and Rates (Singapore style)",
-    "Percentage, Average & Speed Word Problems",
-    "Area of Triangles & Volume of Cuboids",
-    "Algebra: Simplifying & Solving Expressions",
-    "Geometry: Angles in Trapeziums & Rhombus",
-    "Pie Charts Analysis"
+  "SMA (Kelas 10-12)": [
+    "Eksponen & Logaritma",
+    "Persamaan & Pertidaksamaan Nilai Mutlak",
+    "Trigonometri Dasar & Identitas",
+    "Barisan & Deret (Aritmatika & Geometri)",
+    "Limit Fungsi Aljabar",
+    "Turunan (Diferensial) & Aplikasi",
+    "Integral Fungsi Aljabar",
+    "Geometri Dimensi Tiga (3D)"
   ],
-  "Heuristics": [
-    "Heuristics: Guess and Check / Supposition",
-    "Heuristics: Working Backwards Lanjutan",
-    "Heuristics: Equal Stage / Constant Difference",
-    "Heuristics: Age Problems & Excess and Shortage",
-    "Olympiad: Pigeonhole Principle",
-    "Olympiad: Cryptarithms & Number Puzzles",
-    "Olympiad: Combinatorics & Path Finding"
+  "Heuristics & UTBK": [
+    "Penalaran Kuantitatif UTBK",
+    "Soal Kecukupan Data (Data Sufficiency)",
+    "Limit & Turunan Trigonometri UTBK",
+    "Kalkulus Lanjutan (Kumon Level N/O)",
+    "Induksi Matematika & Deret Tak Hingga",
+    "Vektor & Matriks TKA"
   ]
 };

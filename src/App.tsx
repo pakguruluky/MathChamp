@@ -21,59 +21,57 @@ import {
   Heart,
   ExternalLink,
   ChevronRight,
-  Sparkle
+  Sparkle,
+  Download,
+  X
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
-// Beautiful default worksheet to show on first load (no empty screen) - Singapore Math Style
+// Beautiful default worksheet to show on first load (no empty screen) - Graded TKA Kumon-Style
 const DEFAULT_WORKSHEET: Worksheet = {
   id: "default-1",
   timestamp: Date.now(),
-  level: "Primary 3 (Foundation)",
-  topic: "Model Drawing: Part-Whole Model",
-  competency: "Part-Whole & Comparison Bar Modeling",
-  instructions: "Selesaikan tantangan matematika dengan menggunakan metode Model Bar (Singapore Math Bar Modeling) atau strategi Heuristik penalaran tingkat tinggi!",
+  level: "Kelas 3 SD (Level C)",
+  topic: "Perkalian & Pembagian dasar",
+  competency: "Perkalian bersusun & Pembagian bersisa",
+  instructions: "Selesaikan tantangan matematika di bawah ini dengan metode langkah demi langkah bertingkat ala Kumon untuk mencapai pemahaman konsep yang kokoh!",
   problems: [
     {
       id: "1",
-      question: "Ali dan Ben memiliki total $120$ kelereng. Jika Ali memiliki kelereng $3$ kali lebih banyak daripada Ben, berapakah banyak kelereng yang harus Ali berikan kepada Ben agar mereka berdua memiliki jumlah kelereng yang sama banyak?",
-      visualScenario: "Terdapat model batang (bar model) di mana batang milik Ali terdiri dari 3 bagian/blok sama panjang, sedangkan milik Ben terdiri dari 1 bagian/blok sama panjang. Total panjang kedua batang adalah 120.",
-      solutionAnalysis: "Kita mencari nilai satu satuan (unit) menggunakan pendekatan model batang bagian-keseluruhan.",
+      question: "Ali memiliki $5$ kotak pensil warna. Setiap kotak berisi $12$ buah pensil. Jika Ali ingin membagikan seluruh pensil tersebut sama banyak kepada $4$ temannya, berapakah banyak pensil yang diterima oleh masing-masing teman Ali?",
+      visualScenario: "Bayangkan terdapat 5 buah kotak besar, masing-masing berisi 12 pensil. Kita gabungkan seluruh isi kotak terlebih dahulu, lalu membaginya secara merata ke dalam 4 wadah baru.",
+      solutionAnalysis: "Pertama, cari jumlah seluruh pensil milik Ali menggunakan operasi perkalian, lalu bagi hasilnya dengan jumlah teman menggunakan operasi pembagian.",
       solutionStrategy: [
-        "Ali memiliki 3 bagian (unit), Ben memiliki 1 bagian (unit).",
-        "Total bagian = $3 + 1 = 4$ unit.",
-        "4 unit = $120$ kelereng.",
-        "1 unit = $120 \\div 4 = 30$ kelereng.",
-        "Ali memiliki $3 \\times 30 = 90$ kelereng, sedangkan Ben memiliki $1 \\times 30 = 30$ kelereng.",
-        "Agar jumlah kelereng sama banyak, masing-masing harus memiliki $120 \\div 2 = 60$ kelereng.",
-        "Ali harus memberikan: $90 - 60 = 30$ kelereng kepada Ben."
+        "Jumlah kotak = $5$ kotak",
+        "Pensil per kotak = $12$ buah",
+        "Total seluruh pensil = $5 \\times 12 = 60$ buah",
+        "Jumlah teman = $4$ orang",
+        "Pensil per orang = $60 \\div 4 = 15$ buah"
       ],
-      finalAnswer: "30"
+      finalAnswer: "15 buah pensil"
     },
     {
       id: "2",
-      question: "Cika membeli sebuah boneka dan sebuah buku cerita dengan total harga $Rp 80.000$. Harga boneka tersebut adalah $Rp 24.000$ lebih mahal daripada harga buku cerita. Berapakah harga buku cerita yang dibeli Cika?",
-      visualScenario: "Terdapat dua model batang komparatif. Batang boneka digambar lebih panjang dari buku cerita, dengan tanda kurung berlabel Rp 24.000 untuk menggambarkan selisihnya. Total gabungan kedua batang adalah Rp 80.000.",
-      solutionAnalysis: "Menggunakan metode perbandingan model batang untuk mengeliminasi selisih agar tersisa bagian yang sama panjang.",
+      question: "Ibu membagikan $43$ butir kelereng kepada $5$ orang anak sama banyak. Berapakah sisa kelereng yang tidak dapat dibagikan oleh Ibu secara merata?",
+      visualScenario: "Ada 43 kelereng diletakkan di atas meja. Ibu membagi kelereng satu per satu ke dalam 5 mangkuk anak secara berputar sampai semua mangkuk memiliki jumlah yang sama dan sisa kelereng tidak cukup dibagikan lagi.",
+      solutionAnalysis: "Gunakan pembagian bersisa ($43$ dibagi $5$) untuk mengetahui hasil pembagian bulat dan sisanya.",
       solutionStrategy: [
-        "Boneka = Buku Cerita + Rp 24.000",
-        "Total = Boneka + Buku Cerita = 2 unit Buku Cerita + Rp 24.000 = Rp 80.000",
-        "2 unit Buku Cerita = $Rp 80.000 - Rp 24.000 = Rp 56.000$",
-        "1 unit Buku Cerita = $Rp 56.000 \\div 2 = Rp 28.000$",
-        "Jadi, harga buku cerita adalah Rp 28.000."
+        "Total kelereng = $43$",
+        "Jumlah anak = $5$",
+        "Hasil bagi bulat: $43 \\div 5 = 8$ (karena $8 \\times 5 = 40$)",
+        "Sisa kelereng = $43 - 40 = 3$ butir"
       ],
-      finalAnswer: "Rp 28.000"
+      finalAnswer: "3 butir kelereng"
     }
   ]
 };
 
 const LOADING_TIPS = [
-  "Sedang merumuskan soal penalaran tinggi (Singapore Math)...",
-  "Membuat model visualisasi Concrete-Pictorial-Abstract (CPA)...",
-  "Merancang diagram model batang (Bar Modeling) yang presisi...",
-  "Menyusun strategi Heuristik & cara berpikir kritis...",
-  "Mempersiapkan lembar kunci jawaban & analisa masalah...",
-  "Memoles soal cerita ramah anak berstandar kurikulum Singapura..."
+  "Sedang merumuskan soal Tes Kemampuan Akademik (TKA) bertingkat...",
+  "Mengadaptasi pola pengulangan konsep & gradasi kesulitan ala Kumon...",
+  "Menyusun tahapan pengerjaan sistematis (step-by-step mastery)...",
+  "Merancang soal cerita aplikatif konseptual dari Kelas 1 s.d. 12...",
+  "Mempersiapkan kunci jawaban dengan analisis logika & strategi pengerjaan..."
 ];
 
 export default function App() {
@@ -82,10 +80,10 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [loadingTipIdx, setLoadingTipIdx] = useState(0);
 
-  // Parameter State - Singapore Math
-  const [selectedTrack, setSelectedTrack] = useState<"Primary 1-2" | "Primary 3-4" | "Primary 5-6" | "Heuristics">("Primary 3-4");
-  const [selectedLevel, setSelectedLevel] = useState("Primary 3 (Foundation)");
-  const [selectedTopic, setSelectedTopic] = useState("Model Drawing: 2-step Comparison & Part-Whole");
+  // Parameter State - Kumon Graded SD-SMA
+  const [selectedTrack, setSelectedTrack] = useState<"SD (Kelas 1-6)" | "SMP (Kelas 7-9)" | "SMA (Kelas 10-12)" | "Heuristics & UTBK">("SD (Kelas 1-6)");
+  const [selectedLevel, setSelectedLevel] = useState("Kelas 3 SD (Level C)");
+  const [selectedTopic, setSelectedTopic] = useState("Perkalian & Pembagian dasar");
   const [isCustomTopic, setIsCustomTopic] = useState(false);
   const [customTopicText, setCustomTopicText] = useState("");
   const [questionCount, setQuestionCount] = useState(3);
@@ -95,6 +93,8 @@ export default function App() {
   const [tabMode, setTabMode] = useState<"interactive" | "print" | "insights">("interactive");
   const [copied, setCopied] = useState(false);
   const [showPrintGuide, setShowPrintGuide] = useState(false);
+  const [showDownloadModal, setShowDownloadModal] = useState(false);
+  const [includeSolutionsInDownload, setIncludeSolutionsInDownload] = useState(true);
 
   // Load history from LocalStorage
   useEffect(() => {
@@ -273,6 +273,220 @@ export default function App() {
     window.print();
   };
 
+  const handleDownloadHTML = () => {
+    const title = `GenZi_Academy_Math_Champs_${activeWorksheet.level.replace(/[^a-zA-Z0-9]/g, "_")}`;
+    
+    // Construct HTML string with KaTeX and Tailwind support
+    const htmlContent = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lembar Kerja - GenZi Academy Math Champs</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- KaTeX for rendering equations perfectly -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  });"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    @media print {
+      body {
+        background-color: white;
+        color: black;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+      .worksheet-container {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 sm:p-8">
+
+  <!-- Interactive top action bar (hidden on print) -->
+  <div class="no-print max-w-4xl mx-auto mb-6 bg-blue-600 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between items-center gap-4">
+    <div>
+      <h2 class="font-bold text-sm">Pratinjau Lembar Kerja Kumon-Style</h2>
+      <p class="text-xs opacity-80">Berkas HTML Mandiri (Bisa dibuka offline di laptop/tablet/HP & dicetak)</p>
+    </div>
+    <button onclick="window.print()" class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-extrabold text-xs px-4 py-2 rounded-xl shadow transition-all cursor-pointer">
+      🖨️ Cetak / Simpan ke PDF
+    </button>
+  </div>
+
+  <!-- MAIN WORKSHEET CONTAINER -->
+  <div class="worksheet-container max-w-4xl mx-auto bg-white border border-slate-200 rounded-3xl shadow-lg p-8 md:p-12 space-y-8">
+    
+    <!-- KUMON STYLE HEADER -->
+    <div class="border-b-4 border-double border-slate-300 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] font-extrabold bg-blue-600 text-white px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+            GenZi Academy Math Champs © 2026
+          </span>
+          <span class="text-[10px] font-extrabold bg-amber-500/15 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full uppercase tracking-wider">
+            ${activeWorksheet.level}
+          </span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">KUMON-STYLE MATH WORKSHEET</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Topik: <span class="text-blue-600 font-extrabold">${activeWorksheet.topic}</span></p>
+      </div>
+
+      <!-- Scoreboard, Time, Name fields -->
+      <div class="border-2 border-slate-300 p-4 rounded-xl min-w-[280px] text-xs font-semibold space-y-2 bg-slate-50/50">
+        <div class="flex justify-between border-b border-slate-200 pb-1.5">
+          <span class="text-slate-400 uppercase tracking-wider text-[9px]">Nama Siswa:</span>
+          <span class="text-slate-800 font-bold">______________________</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[10px]">
+          <div>
+            <span class="text-slate-400 uppercase tracking-wider block text-[9px]">Waktu Mulai:</span>
+            <span class="text-slate-800 font-medium font-mono">____ : ____</span>
+          </div>
+          <div>
+            <span class="text-slate-400 uppercase tracking-wider block text-[9px]">Waktu Selesai:</span>
+            <span class="text-slate-800 font-medium font-mono">____ : ____</span>
+          </div>
+        </div>
+        <div class="border-t border-slate-200 pt-1.5 flex justify-between items-center">
+          <span class="text-slate-400 uppercase tracking-wider text-[9px]">Skor / Nilai:</span>
+          <div class="w-16 h-10 border-2 border-dashed border-red-400 rounded flex items-center justify-center font-mono text-red-500 font-bold text-sm bg-white">
+            / 100
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 leading-relaxed">
+      <span class="block font-extrabold text-slate-800 mb-1">📋 Petunjuk Pengerjaan:</span>
+      ${activeWorksheet.instructions}
+    </div>
+
+    <!-- PROBLEMS LIST -->
+    <div class="space-y-8 pt-2">
+      ${activeWorksheet.problems.map((p, idx) => `
+      <div class="pb-6 border-b border-dashed border-slate-200 last:border-0 last:pb-0">
+        <div class="flex items-start gap-3">
+          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-900 text-white font-mono text-xs font-bold shrink-0 mt-0.5">
+            ${idx + 1}
+          </span>
+          <div class="flex-1 space-y-4">
+            <p class="text-sm md:text-base font-semibold leading-relaxed text-slate-800">
+              ${p.question}
+            </p>
+            
+            <!-- Visual CPA Guide -->
+            ${p.visualScenario ? `
+            <div class="p-3.5 bg-blue-50/50 border border-blue-100 rounded-xl text-[11px] text-slate-600 leading-relaxed">
+              <span class="font-bold text-blue-800 block mb-1">💡 Skenario Visual / Model Batang (CPA):</span>
+              ${p.visualScenario}
+            </div>
+            ` : ''}
+
+            <!-- Kumon-Style Final Answer Entry Box -->
+            <div class="flex justify-end pt-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] uppercase font-bold text-slate-400 font-mono">Jawaban Akhir:</span>
+                <div class="w-40 h-10 border-2 border-slate-400 rounded-lg bg-slate-50 flex items-center justify-center font-mono font-bold text-sm">
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      `).join('')}
+    </div>
+
+    <!-- FOOTER COPYRIGHT -->
+    <div class="pt-6 border-t-2 border-slate-200 flex justify-between items-center text-[10px] text-slate-400 font-semibold font-mono">
+      <span>GenZi Academy Math Champs © 2026</span>
+      <span>Precision Education Engine</span>
+    </div>
+
+  </div>
+
+  <!-- ANSWER KEYS SECTION (IF SELECTED) -->
+  ${includeSolutionsInDownload ? `
+  <div class="page-break worksheet-container max-w-4xl mx-auto bg-white border border-slate-200 rounded-3xl shadow-lg p-8 md:p-12 space-y-8 mt-8">
+    <div class="border-b-4 border-double border-slate-300 pb-6">
+      <span class="text-[10px] font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+        Kunci Jawaban Guru
+      </span>
+      <h1 class="text-xl md:text-2xl font-black text-slate-900 mt-2">KUNCI JAWABAN & SOLUSI HEURISTIK</h1>
+      <p class="text-xs text-slate-500">Tingkat: \${activeWorksheet.level} | Topik: \${activeWorksheet.topic}</p>
+    </div>
+
+    <div class="space-y-6">
+      \${activeWorksheet.problems.map((p, idx) => \`
+      <div class="p-5 bg-amber-50/30 rounded-2xl border border-amber-200/70 text-xs">
+        <h3 class="font-bold text-sm text-amber-900 mb-2">Penyelesaian Soal No. \${idx + 1}</h3>
+        <div class="space-y-3">
+          <div>
+            <span class="font-extrabold text-amber-800 uppercase text-[9px] block">Analisis Masalah:</span>
+            <p class="text-slate-700 leading-relaxed mt-0.5">\${p.solutionAnalysis}</p>
+          </div>
+          <div>
+            <span class="font-extrabold text-amber-800 uppercase text-[9px] block">Langkah-Langkah:</span>
+            <ol class="list-decimal pl-4 mt-1 space-y-1 text-slate-600">
+              \${p.solutionStrategy.map(step => \`<li class="leading-relaxed">\${step}</li>\`).join('')}
+            </ol>
+          </div>
+          <div class="pt-2 border-t border-amber-200/40 flex justify-between items-center">
+            <span class="font-bold text-amber-950 uppercase text-[9px]">Jawaban Akhir:</span>
+            <span class="font-mono font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-0.5 rounded">
+              \${p.finalAnswer}
+            </span>
+          </div>
+        </div>
+      </div>
+      \`).join('')}
+    </div>
+
+    <!-- FOOTER COPYRIGHT -->
+    <div class="pt-6 border-t-2 border-slate-200 flex justify-between items-center text-[10px] text-slate-400 font-semibold font-mono">
+      <span>GenZi Academy Math Champs © 2026</span>
+      <span>Kunci Jawaban Rahasia Guru</span>
+    </div>
+  </div>
+  ` : ''}
+
+</body>
+</html>`;
+
+    // Trigger browser file download
+    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.setAttribute("download", `\${title}.html`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setShowDownloadModal(false);
+  };
+
   const activeLevelDetails = CHAMPS_LEVELS.find((l) => l.id === selectedLevel);
 
   return (
@@ -288,14 +502,14 @@ export default function App() {
             MC
           </div>
           <div>
-            <h1 className="text-base sm:text-xl font-extrabold tracking-tight uppercase italic leading-none">Math Champs Problem Engine</h1>
-            <p className="text-[10px] sm:text-xs text-blue-100 font-medium opacity-80 mt-0.5">Ruangguru High-Order Thinking System</p>
+            <h1 className="text-base sm:text-xl font-extrabold tracking-tight uppercase italic leading-none">GenZi Academy Math Champs</h1>
+            <p className="text-[10px] sm:text-xs text-blue-100 font-medium opacity-80 mt-0.5">GenZi Academy Progressive Learning System © 2026</p>
           </div>
         </div>
         <div className="flex gap-4 sm:gap-6 z-10">
           <div className="bg-blue-700/50 px-3 py-1.5 sm:px-4 sm:py-2 rounded border border-blue-400/30 text-[10px] sm:text-xs hidden md:block">
             <span className="block uppercase opacity-60 font-bold mb-0.5 text-[9px] tracking-wider">Session ID</span>
-            <span className="font-mono">#RG-MC-2026-001</span>
+            <span className="font-mono">#GZ-MC-2026-001</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-yellow-400 flex items-center justify-center overflow-hidden bg-slate-200 shadow-sm shrink-0">
@@ -321,13 +535,13 @@ export default function App() {
 
               {/* Tracks Tabs */}
               <div>
-                <label className="block text-xs font-black text-slate-400 uppercase tracking-wider mb-2">Pilih Jalur Belajar</label>
+                <label className="block text-xs font-black text-slate-400 uppercase tracking-wider mb-2">Pilih Jenjang Sekolah</label>
                 <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
-                  {(["Primary 1-2", "Primary 3-4", "Primary 5-6", "Heuristics"] as const).map((track) => (
+                  {(["SD (Kelas 1-6)", "SMP (Kelas 7-9)", "SMA (Kelas 10-12)", "Heuristics & UTBK"] as const).map((track) => (
                     <button
                       key={track}
                       onClick={() => setSelectedTrack(track)}
-                      className={`py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                      className={`py-1.5 text-[11px] font-bold rounded-lg transition-all cursor-pointer ${
                         selectedTrack === track
                           ? "bg-white text-blue-600 shadow-sm"
                           : "text-slate-500 hover:text-slate-800"
@@ -554,6 +768,15 @@ export default function App() {
                 </button>
 
                 <button
+                  onClick={() => setShowDownloadModal(true)}
+                  className="flex items-center gap-1.5 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-extrabold text-xs transition-all cursor-pointer shadow-sm"
+                  title="Unduh Lembar Kerja sebagai File HTML Kumon-Style"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Unduh HTML
+                </button>
+
+                <button
                   onClick={handlePrint}
                   className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-950 text-white rounded-xl font-extrabold text-xs transition-all cursor-pointer shadow-sm"
                   title="Cetak langsung atau simpan ke PDF"
@@ -686,7 +909,7 @@ export default function App() {
 
                   {/* Copyright Footer (Crucial mandate: @Copyright by. Pak GuruAI) */}
                   <footer className="pt-8 border-t border-slate-100 text-center text-xs text-slate-400 font-mono font-semibold flex flex-col sm:flex-row sm:justify-between items-center gap-2">
-                    <span>Ruangguru Math Champs © {new Date().getFullYear()}</span>
+                    <span>GenZi Academy Math Champs © 2026</span>
                     <span className="text-blue-500 font-extrabold">@Copyright by. Pak GuruAI</span>
                   </footer>
                 </motion.div>
@@ -735,6 +958,91 @@ export default function App() {
           <Info className="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform" />
         </button>
       </div>
+
+      {/* Download HTML Modal (GenZi Academy style) */}
+      <AnimatePresence>
+        {showDownloadModal && (
+          <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="bg-white border border-slate-200 shadow-2xl rounded-3xl p-6 md:p-8 max-w-lg w-full relative overflow-hidden"
+            >
+              {/* Decorative side accent */}
+              <div className="absolute top-0 left-0 w-2 h-full bg-blue-600" />
+
+              {/* Close Button */}
+              <button
+                onClick={() => setShowDownloadModal(false)}
+                className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+                title="Tutup"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center gap-3 mb-5 pl-2">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                  <Download className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-extrabold text-slate-900 text-lg leading-tight">Unduh Lembar Kerja HTML</h3>
+                  <p className="text-xs text-slate-400 font-medium font-mono uppercase tracking-wider mt-0.5">Kumon-Style Export</p>
+                </div>
+              </div>
+
+              {/* Instruction Text ("tulisan untuk unduh") */}
+              <div className="space-y-4 text-slate-600 text-xs md:text-sm pl-2 leading-relaxed mb-6">
+                <p>
+                  Anda akan mengunduh lembar kerja <strong className="text-slate-800">GenZi Academy Math Champs © 2026</strong> dalam format berkas <span className="text-blue-600 font-bold font-mono">.HTML</span> interaktif mandiri.
+                </p>
+                
+                <div className="p-3.5 bg-blue-50/50 border border-blue-100 rounded-2xl space-y-2">
+                  <span className="block font-bold text-blue-900 text-xs uppercase tracking-wider">💡 Kelebihan Format HTML ini:</span>
+                  <ul className="list-disc pl-4 space-y-1 text-slate-600 text-[11px]">
+                    <li><strong>Akses Offline:</strong> Siswa dapat membuka berkas di laptop, HP, atau tablet kapan saja tanpa koneksi internet.</li>
+                    <li><strong>Format Sempurna:</strong> Menggunakan pustaka <em>KaTeX</em> premium sehingga rumus matematika dirender dengan rapi dan tajam.</li>
+                    <li><strong>Siap Cetak:</strong> Memiliki tata letak Kumon-style yang dioptimalkan untuk dicetak langsung lewat browser.</li>
+                  </ul>
+                </div>
+
+                {/* Download Options */}
+                <div className="pt-2">
+                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={includeSolutionsInDownload}
+                      onChange={(e) => setIncludeSolutionsInDownload(e.target.checked)}
+                      className="w-4.5 h-4.5 text-blue-600 border-slate-300 rounded focus:ring-blue-500 mt-0.5 cursor-pointer"
+                    />
+                    <div>
+                      <span className="block font-bold text-slate-800 text-xs">Sertakan Kunci Jawaban Guru</span>
+                      <span className="text-slate-400 text-[10px] block leading-none mt-0.5">Jawaban & analisis akan diletakkan pada halaman terpisah di bagian akhir.</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 justify-end pl-2">
+                <button
+                  onClick={() => setShowDownloadModal(false)}
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl font-bold text-xs transition-colors cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  onClick={handleDownloadHTML}
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-extrabold text-xs transition-all cursor-pointer shadow-md flex items-center gap-2 hover:scale-[1.02] active:scale-95"
+                >
+                  <Download className="w-4 h-4" />
+                  Mulai Unduh Berkas .HTML
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Main App Footer (Geometric Balance Style) */}
       <footer className="h-12 bg-slate-900 flex items-center justify-between px-4 sm:px-8 text-white mt-12 print:hidden">
