@@ -25,56 +25,55 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
-// Beautiful default worksheet to show on first load (no empty screen)
+// Beautiful default worksheet to show on first load (no empty screen) - Singapore Math Style
 const DEFAULT_WORKSHEET: Worksheet = {
   id: "default-1",
   timestamp: Date.now(),
-  level: "Discovery 3",
-  topic: "Pola Bilangan Meloncat",
-  competency: "Pengenalan Pola & Analisis Logika",
-  instructions: "Selesaikan tantangan matematika di bawah ini dengan penalaran terbaikmu! Amatilah lompatan angka sebelum menentukan hasilnya.",
+  level: "Primary 3 (Foundation)",
+  topic: "Model Drawing: Part-Whole Model",
+  competency: "Part-Whole & Comparison Bar Modeling",
+  instructions: "Selesaikan tantangan matematika dengan menggunakan metode Model Bar (Singapore Math Bar Modeling) atau strategi Heuristik penalaran tingkat tinggi!",
   problems: [
     {
       id: "1",
-      question: "Kiko si katak melompat di atas batu bernomor. Lompatan pertama ke batu nomor $3$, lompatan kedua ke batu nomor $7$, dan lompatan ketiga ke batu nomor $11$. Jika Kiko selalu melompat dengan pola yang sama, ke batu nomor berapakah Kiko pada lompatannya yang ke-$5$?",
-      visualScenario: "Kiko melompat sepanjang deretan batu di kolam teratai. Batu pertama: 3, batu kedua: 7, batu ketiga: 11. Setiap melompat, ia melompati jumlah batu yang sama.",
-      solutionAnalysis: "Kita perlu melihat selisih angka dari setiap lompatan Kiko untuk menemukan penambahan yang konstan.",
+      question: "Ali dan Ben memiliki total $120$ kelereng. Jika Ali memiliki kelereng $3$ kali lebih banyak daripada Ben, berapakah banyak kelereng yang harus Ali berikan kepada Ben agar mereka berdua memiliki jumlah kelereng yang sama banyak?",
+      visualScenario: "Terdapat model batang (bar model) di mana batang milik Ali terdiri dari 3 bagian/blok sama panjang, sedangkan milik Ben terdiri dari 1 bagian/blok sama panjang. Total panjang kedua batang adalah 120.",
+      solutionAnalysis: "Kita mencari nilai satu satuan (unit) menggunakan pendekatan model batang bagian-keseluruhan.",
       solutionStrategy: [
-        "Lompatan 1: 3",
-        "Lompatan 2: 7 (mengalami penambahan $+4$)",
-        "Lompatan 3: 11 (mengalami penambahan $+4$)",
-        "Dapat disimpulkan polanya adalah selalu ditambah 4 setiap kali melompat.",
-        "Lompatan 4: $11 + 4 = 15$",
-        "Lompatan 5: $15 + 4 = 19$"
+        "Ali memiliki 3 bagian (unit), Ben memiliki 1 bagian (unit).",
+        "Total bagian = $3 + 1 = 4$ unit.",
+        "4 unit = $120$ kelereng.",
+        "1 unit = $120 \\div 4 = 30$ kelereng.",
+        "Ali memiliki $3 \\times 30 = 90$ kelereng, sedangkan Ben memiliki $1 \\times 30 = 30$ kelereng.",
+        "Agar jumlah kelereng sama banyak, masing-masing harus memiliki $120 \\div 2 = 60$ kelereng.",
+        "Ali harus memberikan: $90 - 60 = 30$ kelereng kepada Ben."
       ],
-      finalAnswer: "19"
+      finalAnswer: "30"
     },
     {
       id: "2",
-      question: "Robi si robot menyusun balok-balok kecil membentuk tangga. Tangga tingkat $1$ membutuhkan $2$ balok, tingkat $2$ membutuhkan $5$ balok, dan tingkat $3$ membutuhkan $8$ balok. Berapakah jumlah balok yang Robi perlukan untuk membuat tangga tingkat $6$?",
-      visualScenario: "Robi sedang merakit menara bertingkat di meja laboratorium. Susunannya: tingkat 1 (2 balok), tingkat 2 (5 balok), tingkat 3 (8 balok). Setiap kenaikan tingkat memiliki selisih susunan yang tetap.",
-      solutionAnalysis: "Kita mencari pola pertambahan balok pada setiap tingkat tangga yang dirakit oleh Robi.",
+      question: "Cika membeli sebuah boneka dan sebuah buku cerita dengan total harga $Rp 80.000$. Harga boneka tersebut adalah $Rp 24.000$ lebih mahal daripada harga buku cerita. Berapakah harga buku cerita yang dibeli Cika?",
+      visualScenario: "Terdapat dua model batang komparatif. Batang boneka digambar lebih panjang dari buku cerita, dengan tanda kurung berlabel Rp 24.000 untuk menggambarkan selisihnya. Total gabungan kedua batang adalah Rp 80.000.",
+      solutionAnalysis: "Menggunakan metode perbandingan model batang untuk mengeliminasi selisih agar tersisa bagian yang sama panjang.",
       solutionStrategy: [
-        "Tingkat 1: 2 balok",
-        "Tingkat 2: 5 balok (bertambah $+3$)",
-        "Tingkat 3: 8 balok (bertambah $+3$)",
-        "Polanya adalah ditambah 3 untuk setiap peningkatan tingkat tangga.",
-        "Tingkat 4: $8 + 3 = 11$ balok",
-        "Tingkat 5: $11 + 3 = 14$ balok",
-        "Tingkat 6: $14 + 3 = 17$ balok"
+        "Boneka = Buku Cerita + Rp 24.000",
+        "Total = Boneka + Buku Cerita = 2 unit Buku Cerita + Rp 24.000 = Rp 80.000",
+        "2 unit Buku Cerita = $Rp 80.000 - Rp 24.000 = Rp 56.000$",
+        "1 unit Buku Cerita = $Rp 56.000 \\div 2 = Rp 28.000$",
+        "Jadi, harga buku cerita adalah Rp 28.000."
       ],
-      finalAnswer: "17"
+      finalAnswer: "Rp 28.000"
     }
   ]
 };
 
 const LOADING_TIPS = [
-  "Sedang merumuskan soal penalaran tinggi (HOTS)...",
+  "Sedang merumuskan soal penalaran tinggi (Singapore Math)...",
   "Membuat model visualisasi Concrete-Pictorial-Abstract (CPA)...",
-  "Memetakan jebakan logika berpikir kritis...",
-  "Menyusun skenario cerita Math Champs yang asyik...",
+  "Merancang diagram model batang (Bar Modeling) yang presisi...",
+  "Menyusun strategi Heuristik & cara berpikir kritis...",
   "Mempersiapkan lembar kunci jawaban & analisa masalah...",
-  "Memoles soal cerita ramah anak khas Ruangguru..."
+  "Memoles soal cerita ramah anak berstandar kurikulum Singapura..."
 ];
 
 export default function App() {
@@ -83,10 +82,10 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [loadingTipIdx, setLoadingTipIdx] = useState(0);
 
-  // Parameter State
-  const [selectedTrack, setSelectedTrack] = useState<"Discovery" | "Explorer" | "Challenger" | "Mastery">("Discovery");
-  const [selectedLevel, setSelectedLevel] = useState("Discovery 3");
-  const [selectedTopic, setSelectedTopic] = useState("Pola Bilangan Meloncat");
+  // Parameter State - Singapore Math
+  const [selectedTrack, setSelectedTrack] = useState<"Primary 1-2" | "Primary 3-4" | "Primary 5-6" | "Heuristics">("Primary 3-4");
+  const [selectedLevel, setSelectedLevel] = useState("Primary 3 (Foundation)");
+  const [selectedTopic, setSelectedTopic] = useState("Model Drawing: 2-step Comparison & Part-Whole");
   const [isCustomTopic, setIsCustomTopic] = useState(false);
   const [customTopicText, setCustomTopicText] = useState("");
   const [questionCount, setQuestionCount] = useState(3);
@@ -323,7 +322,7 @@ export default function App() {
               <div>
                 <label className="block text-xs font-black text-slate-400 uppercase tracking-wider mb-2">Pilih Jalur Belajar</label>
                 <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
-                  {(["Discovery", "Explorer", "Challenger", "Mastery"] as const).map((track) => (
+                  {(["Primary 1-2", "Primary 3-4", "Primary 5-6", "Heuristics"] as const).map((track) => (
                     <button
                       key={track}
                       onClick={() => setSelectedTrack(track)}

@@ -22,168 +22,167 @@ export interface Worksheet {
 export interface LevelDetail {
   id: string;
   name: string;
-  track: "Discovery" | "Explorer" | "Challenger" | "Mastery";
+  track: "Primary 1-2" | "Primary 3-4" | "Primary 5-6" | "Heuristics";
   description: string;
   competencies: string[];
 }
 
 export const CHAMPS_LEVELS: LevelDetail[] = [
-  // Discovery
+  // Primary 1-2 (Lower Primary)
   {
-    id: "Discovery 1",
-    name: "Discovery 1",
-    track: "Discovery",
-    description: "Fondasi konsep angka, pola gambar sederhana, penjumlahan visual dasar.",
-    competencies: ["Aritmatika Visual", "Logika Spasial", "Pengenalan Pola Warna"]
+    id: "Primary 1 (Foundation)",
+    name: "Primary 1 (Foundation)",
+    track: "Primary 1-2",
+    description: "Fondasi dasar representasi angka (CPA), pengenalan konsep penambahan & pengurangan visual.",
+    competencies: ["Representasi Konkret-Piktorial", "Penjumlahan dasar (<20)", "Pola Bentuk Geometri"]
   },
   {
-    id: "Discovery 2",
-    name: "Discovery 2",
-    track: "Discovery",
-    description: "Operasi hitung gambar, intuisi ukuran (panjang/berat), perbandingan jumlah.",
-    competencies: ["Analisis Perbandingan", "Estimasi Ukuran", "Logika Pengelompokan"]
+    id: "Primary 1 (Advanced)",
+    name: "Primary 1 (Advanced)",
+    track: "Primary 1-2",
+    description: "Pola angka lanjutan, logika koin & mata uang dasar, membandingkan panjang & berat secara komparatif.",
+    competencies: ["Logika Bilangan Kompleks", "Pengukuran Komparatif", "Pola Grafik Gambar"]
   },
   {
-    id: "Discovery 3",
-    name: "Discovery 3",
-    track: "Discovery",
-    description: "Operasi penjumlahan/pengurangan dasar, pola angka melompat, bentuk geometri 2D/3D dasar.",
-    competencies: ["Pola Bilangan Meloncat", "Identifikasi Bentuk Geometri", "Soal Cerita 1-Langkah"]
+    id: "Primary 2 (Foundation)",
+    name: "Primary 2 (Foundation)",
+    track: "Primary 1-2",
+    description: "Konsep perkalian & pembagian dasar, model batang bagian-keseluruhan (Part-Whole Bar Model).",
+    competencies: ["Part-Whole Bar Model", "Perkalian Dasar (2,3,4,5,10)", "Representasi Pecahan Sederhana"]
   },
   {
-    id: "Discovery 4",
-    name: "Discovery 4",
-    track: "Discovery",
-    description: "Aritmatika dasar (angka 1-100), teka-teki logika sederhana, membaca tabel gambar.",
-    competencies: ["Logika Tabel Gambar", "Penalaran Kuantitatif", "Pemecahan Masalah Sederhana"]
+    id: "Primary 2 (Advanced)",
+    name: "Primary 2 (Advanced)",
+    track: "Primary 1-2",
+    description: "Model batang perbandingan (Comparison Bar Model), logika transfer kuantitas, pecahan komparatif.",
+    competencies: ["Comparison Bar Model", "Logika Pengelompokan", "Pecahan Lebih Besar/Kecil"]
   },
-  // Explorer
+
+  // Primary 3-4 (Middle Primary)
   {
-    id: "Explorer 1",
-    name: "Explorer 1",
-    track: "Explorer",
-    description: "Konsep dasar perkalian/pembagian kelompok, visualisasi pecahan (1/2, 1/4), pola berulang.",
-    competencies: ["Perkalian Konseptual", "Pecahan Visual", "Analisis Pola Berulang"]
-  },
-  {
-    id: "Explorer 2",
-    name: "Explorer 2",
-    track: "Explorer",
-    description: "Pemecahan masalah multi-langkah sederhana, keliling dan luas bangun datar dasar.",
-    competencies: ["Penalaran Spasial Luas/Keliling", "Operasi Multi-Langkah", "Pola Aritmatika Dasar"]
+    id: "Primary 3 (Foundation)",
+    name: "Primary 3 (Foundation)",
+    track: "Primary 3-4",
+    description: "Operasi perkalian/pembagian multi-digit, model perbandingan 2-langkah, kalkulasi waktu & berat.",
+    competencies: ["Multi-step Bar Modeling", "Perkalian 6,7,8,9", "Analisis Waktu & Volume"]
   },
   {
-    id: "Explorer 3",
-    name: "Explorer 3",
-    track: "Explorer",
-    description: "Operasi campuran kompleks, pecahan lanjutan, pengenalan sudut dan simetri.",
-    competencies: ["Operasi Hitung Campuran", "Simetri & Sudut", "Pemodelan Fraksional"]
+    id: "Primary 3 (Advanced)",
+    name: "Primary 3 (Advanced)",
+    track: "Primary 3-4",
+    description: "Pengenalan sudut, analisis keliling & luas persegi, perbandingan pecahan dengan penyebut berbeda.",
+    competencies: ["Luas & Keliling", "Sudut Siku-siku & Logika", "Pecahan Senilai"]
   },
   {
-    id: "Explorer 4",
-    name: "Explorer 4",
-    track: "Explorer",
-    description: "Analisis data dasar (mean/median/modus), kemungkinan cara menyusun objek (kombinatorika dasar).",
-    competencies: ["Analisis Data Dasar", "Kombinatorika Intuitif", "Logika Pengambilan Keputusan"]
-  },
-  // Challenger
-  {
-    id: "Challenger 1",
-    name: "Challenger 1",
-    track: "Challenger",
-    description: "Teori bilangan dasar (FPB, KPK, keterbagian), aljabar visual dengan kotak/simbol variabel.",
-    competencies: ["Teori Bilangan Dasar", "Aljabar Visual", "Faktorisasi Prima"]
+    id: "Primary 4 (Foundation)",
+    name: "Primary 4 (Foundation)",
+    track: "Primary 3-4",
+    description: "Faktor & kelipatan (KPK/FPB), bilangan bulat hingga 100,000, pecahan campuran & desimal dasar.",
+    competencies: ["Faktor & Kelipatan", "Konversi Desimal & Pecahan", "Arah Kompas & Sudut Putar"]
   },
   {
-    id: "Challenger 2",
-    name: "Challenger 2",
-    track: "Challenger",
-    description: "Rasio dan perbandingan, diagram Venn untuk klasifikasi himpunan logika.",
-    competencies: ["Perbandingan Kuantitatif", "Himpunan Logika", "Pemecahan Masalah Kompleks"]
+    id: "Primary 4 (Advanced)",
+    name: "Primary 4 (Advanced)",
+    track: "Primary 3-4",
+    description: "Metode heuristik tingkat menengah (Assumption, Working Backwards, Simetri & Teselasi).",
+    competencies: ["Metode Asumsi", "Analisis Simetri & Teselasi", "Pola Geometri Berulang"]
+  },
+
+  // Primary 5-6 (Upper Primary)
+  {
+    id: "Primary 5 (Foundation)",
+    name: "Primary 5 (Foundation)",
+    track: "Primary 5-6",
+    description: "Operasi pecahan kompleks, pengenalan Rasio (Rasio 2 & 3 kuantitas), area segitiga & volume balok.",
+    competencies: ["Rasio & Perbandingan", "Operasi Pecahan Tingkat Tinggi", "Volume Kubus & Balok"]
   },
   {
-    id: "Challenger 3",
-    name: "Challenger 3",
-    track: "Challenger",
-    description: "Persentase (diskon, untung/rugi), kecepatan rata-rata, jarak, dan waktu perjalanan.",
-    competencies: ["Aplikasi Persentase", "Kecepatan-Jarak-Waktu", "Analisis Gerak Relatif"]
+    id: "Primary 5 (Advanced)",
+    name: "Primary 5 (Advanced)",
+    track: "Primary 5-6",
+    description: "Persentase & diskon, rata-rata (Average) gabungan, sudut pada segitiga & jajaran genjang.",
+    competencies: ["Logika Persentase & Rata-rata", "Analisis Sudut Geometri", "Rate & Tarif Berjenjang"]
   },
   {
-    id: "Challenger 4",
-    name: "Challenger 4",
-    track: "Challenger",
-    description: "Pola bilangan bertingkat, geometri sudut garis sejajar, konsep peluang dasar.",
-    competencies: ["Pola Bilangan Bertingkat", "Geometri Sudut Garis Sejajar", "Dasar-Dasar Peluang"]
-  },
-  // Mastery
-  {
-    id: "Mastery 1",
-    name: "Mastery 1",
-    track: "Mastery",
-    description: "Aljabar lanjutan (SPLDV, eliminasi/substitusi), teorema Pythagoras, sudut lingkaran.",
-    competencies: ["Aljabar SPLDV Cerita", "Teorema Pythagoras", "Geometri Sudut Lingkaran"]
+    id: "Primary 6 (Foundation)",
+    name: "Primary 6 (Foundation)",
+    track: "Primary 5-6",
+    description: "Pengenalan Aljabar dasar (menyederhanakan & mengevaluasi ekspresi), lingkaran (keliling & luas).",
+    competencies: ["Konseptualisasi Aljabar", "Luas & Keliling Lingkaran", "Nets Bangun Ruang"]
   },
   {
-    id: "Mastery 2",
-    name: "Mastery 2",
-    track: "Mastery",
-    description: "Kombinatorika rumit (Pigeonhole Principle), logika penalaran matematika analitis tinggi.",
-    competencies: ["Prinsip Sarang Burung Merpati", "Penalaran Analitis Tingkat Tinggi", "Permutasi & Kombinasi"]
+    id: "Primary 6 (Advanced)",
+    name: "Primary 6 (Advanced)",
+    track: "Primary 5-6",
+    description: "Masalah kecepatan, jarak, & waktu (Kecepatan Rata-rata, Berpapasan, Menyusul), analisis diagram lingkaran.",
+    competencies: ["Kecepatan & Gerak", "Geometri Sudut Kompleks", "Analisis Pie Chart"]
+  },
+
+  // Heuristics (Olympiad & Problem Solving)
+  {
+    id: "Heuristics: Model Drawing",
+    name: "Heuristics: Model Drawing",
+    track: "Heuristics",
+    description: "Penerapan model batang tingkat tinggi (Equal Stage, Sebelum-Sesudah, Selisih Konstan).",
+    competencies: ["Model Sebelum-Sesudah", "Selisih Konstan", "Model Nilai Satuan & Blok"]
   },
   {
-    id: "Mastery 3",
-    name: "Mastery 3",
-    track: "Mastery",
-    description: "Persamaan kuadrat, pemodelan fungsi, geometri ruang tiga dimensi (prisma, limas, tabung).",
-    competencies: ["Persamaan Kuadrat & Fungsi", "Geometri Ruang 3D", "Pemodelan Matematika Kompleks"]
+    id: "Heuristics: Guess & Check",
+    name: "Heuristics: Guess & Check",
+    track: "Heuristics",
+    description: "Metode Supposition / Pengandaian, teka-teki logika berkaki (hewan berkaki 2 vs berkaki 4).",
+    competencies: ["Supposition Method", "Guess and Check", "Logika Kaki Hewan"]
   },
   {
-    id: "Mastery 4",
-    name: "Mastery 4",
-    track: "Mastery",
-    description: "Teori bilangan kompetisi (aritmatika modular dasar, sisa bagi), soal eksplorasi olimpiade non-rutin.",
-    competencies: ["Aritmatika Modulo Olimpiade", "Eksplorasi Non-Rutin", "Sifat Aljabar Olimpiade"]
+    id: "Olympiad: Novice",
+    name: "Olympiad: Novice",
+    track: "Heuristics",
+    description: "Pola bilangan berpola, kombinatorika menyusun benda, rute terpendek (Path-Finding).",
+    competencies: ["Kombinatorika Dasar", "Pola Barisan Aritmatika", "Metode Grid Rute"]
+  },
+  {
+    id: "Olympiad: Intermediate",
+    name: "Olympiad: Intermediate",
+    track: "Heuristics",
+    description: "Prinsip Sarang Burung Merpati (Pigeonhole), aritmatika modulo (pola siklus berulang), logika deduktif.",
+    competencies: ["Pigeonhole Principle", "Aritmatika Modulo Siklus", "Logika Deduktif Kompetisi"]
   }
 ];
 
 export const SUGGESTED_TOPICS: Record<string, string[]> = {
-  "Discovery": [
-    "Pola Warna & Gambar",
-    "Penjumlahan Visual Buah",
-    "Pola Bilangan Meloncat 2 & 5",
-    "Logika Ukuran & Berat Intuitif",
-    "Bentuk Geometri 2D & 3D Dasar",
-    "Tabel Gambar Kelereng",
-    "Teka-Teki Logika Satu Langkah"
+  "Primary 1-2": [
+    "Numbers to 100 & Addition/Subtraction",
+    "Model Drawing: Part-Whole Model",
+    "Model Drawing: Comparison Model",
+    "Multiplication & Division (Groups of)",
+    "Fractions & Money Introduction",
+    "Shapes, Patterns & Picture Graphs"
   ],
-  "Explorer": [
-    "Perkalian Konseptual Kotak",
-    "Pecahan Visual Pizza",
-    "Keliling & Luas Persegi Panjang",
-    "Operasi Campuran Toko Mainan",
-    "Simetri Lipat & Putar",
-    "Pecahan Desimal & Nilai Tempat",
-    "Mean, Median & Modus Nilai Ujian",
-    "Kombinatorika Menyusun Huruf"
+  "Primary 3-4": [
+    "Whole Numbers Word Problems (4 Operations)",
+    "Model Drawing: 2-step Comparison & Part-Whole",
+    "Factors and Multiples (GCF & LCM)",
+    "Fractions & Decimals Equivalents",
+    "Area & Perimeter Word Problems",
+    "Angles & Line Symmetry",
+    "Heuristics: Working Backwards"
   ],
-  "Challenger": [
-    "KPK dan FPB Lampu Berkedip",
-    "Aljabar Kotak Misteri",
-    "Perbandingan & Rasio Umur",
-    "Diagram Venn Hobi Siswa",
-    "Persentase Untung & Rugi",
-    "Kecepatan & Waktu Berpapasan",
-    "Pola Bilangan Bertingkat Dua",
-    "Peluang Mengambil Kelereng"
+  "Primary 5-6": [
+    "Fractions & Decimals Multi-step Problems",
+    "Ratios and Rates (Singapore style)",
+    "Percentage, Average & Speed Word Problems",
+    "Area of Triangles & Volume of Cuboids",
+    "Algebra: Simplifying & Solving Expressions",
+    "Geometry: Angles in Trapeziums & Rhombus",
+    "Pie Charts Analysis"
   ],
-  "Mastery": [
-    "Sistem Persamaan Linear Dua Variabel",
-    "Teorema Pythagoras Tangga Bersandar",
-    "Kombinatorika Pigeonhole Principle",
-    "Sudut & Busur Lingkaran",
-    "Persamaan Kuadrat Laju Benda",
-    "Volume & Luas Permukaan Prisma",
-    "Aritmatika Modular & Sisa Hari",
-    "Eksplorasi Matematika Olimpiade Non-Rutin"
+  "Heuristics": [
+    "Heuristics: Guess and Check / Supposition",
+    "Heuristics: Working Backwards Lanjutan",
+    "Heuristics: Equal Stage / Constant Difference",
+    "Heuristics: Age Problems & Excess and Shortage",
+    "Olympiad: Pigeonhole Principle",
+    "Olympiad: Cryptarithms & Number Puzzles",
+    "Olympiad: Combinatorics & Path Finding"
   ]
 };

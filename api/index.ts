@@ -17,34 +17,33 @@ const ai = new GoogleGenAI({
   }
 });
 
-// Helper prompt to get accurate grade mapping and CPA constraints
+// Helper prompt to get accurate grade mapping and CPA constraints for Singapore Math
 function getLevelGuidelines(levelName: string): string {
   const norm = levelName.toLowerCase();
-  if (norm.includes("discovery 1") || norm.includes("discovery 2")) {
-    return "Fokus: Fondasi Konsep & Logika Visual. Gunakan objek konkret yang sangat dekat dengan kehidupan sehari-hari (buah, kelereng, balon, kelinci, dll.). Soal menguji pengenalan angka, pola gambar/warna sederhana, penjumlahan/pengurangan visual intuitif, logika spasial sederhana, ukuran panjang/berat/waktu intuitif. Hindari angka besar (maksimal 20).";
+  
+  if (norm.includes("primary 1")) {
+    return "Fokus (Primary 1): Fondasi dasar CPA (Concrete-Pictorial-Abstract). Gunakan objek konkret sehari-hari (kelereng, buah, balon, kelinci). Operasi hitung penjumlahan & pengurangan dasar di bawah 100 (utamakan di bawah 20 untuk latihan mental awal). Buat deskripsi gambar/konteks piktorial yang kaya di atribut 'visualScenario'.";
   }
-  if (norm.includes("discovery 3") || norm.includes("discovery 4")) {
-    return "Fokus: Fondasi Konsep & Logika Visual. Gunakan pola bilangan meloncat sederhana, pengenalan bentuk geometri 2D/3D (segitiga, persegi, kubus), operasi hitung dasar (+ dan -) fakta angka, soal cerita logika sederhana 1-langkah, membaca grafik gambar dasar. Angka maksimal 100.";
+  if (norm.includes("primary 2")) {
+    return "Fokus (Primary 2): Pengenalan awal Model Batang (Part-Whole Bar Model) dan Model Perbandingan (Comparison Bar Model). Konsep perkalian & pembagian perkalian 2, 3, 4, 5, dan 10. Pecahan dasar secara visual. Soal cerita 2-langkah dengan visualisasi batang sederhana.";
   }
-  if (norm.includes("explorer 1") || norm.includes("explorer 2")) {
-    return "Fokus: Eksplorasi Strategi & Operasi Majemuk. Konsep perkalian dan pembagian dasar dengan konteks nyata (membagi kue ke beberapa piring, mengelompokkan pensil), pecahan dasar secara visual (setengah, sepertiga, seperempat), pemecahan masalah multi-langkah sederhana, pola bilangan aritmatika sederhana, keliling dan luas bentuk 2D sederhana.";
+  if (norm.includes("primary 3")) {
+    return "Fokus (Primary 3): Model Batang multi-langkah (Multi-step Bar Modeling). Perkalian & pembagian angka 6, 7, 8, dan 9. Analisis durasi waktu, panjang, massa, dan volume cairan. Pengenalan sudut siku-siku, luas dan keliling persegi panjang.";
   }
-  if (norm.includes("explorer 3") || norm.includes("explorer 4")) {
-    return "Fokus: Eksplorasi Strategi & Operasi Majemuk. Operasi hitung campuran (+, -, x, :), pecahan lanjutan, desimal, analisis data sederhana (mean, median, modus dasar), logika kombinatorika dasar (menghitung jumlah kemungkinan cara menyusun objek sederhana), konsep sudut sederhana dan simetri lipat/putar.";
+  if (norm.includes("primary 4")) {
+    return "Fokus (Primary 4): Faktor & Kelipatan (KPK & FPB), bilangan bulat hingga 100.000, pecahan campuran, desimal, simetri, dan teselasi. Utamakan penggunaan metode Heuristik dasar seperti menggambar diagram (Model Batang Perbandingan kompleks) atau Working Backwards.";
   }
-  if (norm.includes("challenger 1") || norm.includes("challenger 2")) {
-    return "Fokus: Berpikir Kritis & Pengenalan Soal Kompetisi. Teori bilangan dasar (FPB, KPK, sifat keterbagian), perbandingan dan rasio, diagram Venn untuk himpunan logika, aljabar dasar (menggunakan bentuk/simbol/kotak kosong sebagai variabel), serta luas bangun datar gabungan.";
+  if (norm.includes("primary 5")) {
+    return "Fokus (Primary 5): Penggunaan Rasio (Ratio) 2 & 3 kuantitas, Persentase (diskon, pajak, bunga), Rata-rata (Average), perkalian & pembagian pecahan kompleks, serta luas segitiga dan volume kubus/balok.";
   }
-  if (norm.includes("challenger 3") || norm.includes("challenger 4")) {
-    return "Fokus: Berpikir Kritis & Pengenalan Soal Kompetisi. Persentase dan aplikasinya (untung, rugi, diskon), konsep kecepatan-jarak-waktu (menyusul, berpapasan sederhana), pola bilangan bertingkat, geometri sudut pada garis sejajar, dan dasar-dasar peluang (melempar dadu, koin).";
+  if (norm.includes("primary 6")) {
+    return "Fokus (Primary 6): Konseptualisasi Aljabar dasar (menyederhanakan aljabar, mensubstitusi variabel), kecepatan (speed, average speed, berpapasan, menyusul), lingkaran (luas & keliling), sudut dalam trapezium/belah ketupat, serta interpretasi diagram lingkaran (Pie Charts).";
   }
-  if (norm.includes("mastery 1") || norm.includes("mastery 2")) {
-    return "Fokus: Analisis Kompleks, Abstraksi & Olimpiade. Aljabar lanjutan (sistem persamaan linear dengan konteks cerita), geometri tingkat lanjut (Teorema Pythagoras, sudut dalam lingkaran, sifat-sifat poligon), kombinatorika rumit (Prinsip Sarang Burung Merpati / Pigeonhole Principle, permutasi/kombinasi dasar), dan penalaran analitis matematika kompleks.";
+  if (norm.includes("heuristics") || norm.includes("olympiad")) {
+    return "Fokus (Heuristics & Olympiad): Strategi pemecahan masalah non-rutin tingkat tinggi. Terapkan metode heuristik tingkat tinggi seperti: Supposition Method (Pengandaian/Asumsi), Constant Difference/Selisih Tetap (Model Sebelum-Sesudah), Excess & Shortage (Kelebihan & Kekurangan), Pigeonhole Principle, atau Aritmatika Modulo Siklus.";
   }
-  if (norm.includes("mastery 3") || norm.includes("mastery 4")) {
-    return "Fokus: Analisis Kompleks, Abstraksi & Olimpiade. Persamaan kuadrat, fungsi matematika, geometri ruang intensif (volume, luas permukaan prisma/limas/tabung gabungan), teori bilangan tingkat olimpiade (aritmatika modulo dasar, sisa pembagian), soal eksplorasi non-rutin tingkat tinggi, dan pemodelan matematika dari masalah nyata.";
-  }
-  return "Sesuaikan tingkat kesulitan, kompleksitas, dan konsep abstrak sesuai dengan jenjang level yang diminta secara logis.";
+  
+  return "Terapkan prinsip kurikulum Matematika Singapura dengan fokus kuat pada pemecahan masalah (Problem Solving), CPA (Concrete-Pictorial-Abstract), dan Model Batang (Bar Modeling).";
 }
 
 // REST API for math generating
@@ -59,26 +58,27 @@ app.post("/api/generate", async (req, res) => {
     const questionCount = Math.min(Math.max(Number(count) || 1, 1), 10);
     const guidelines = getLevelGuidelines(level);
 
-    const systemInstruction = `Anda adalah "Ruangguru Math Champs-Style Problem Generator Engine". Tugas utama Anda adalah menghasilkan lembar kerja matematika penalaran tinggi (High-Order Thinking Skills / HOTS) yang disesuaikan dengan jenjang level berdasarkan prinsip Math Champs.
+    const systemInstruction = `Anda adalah "Ruangguru Singapore Math Champs Problem Generator Engine". Tugas utama Anda adalah menghasilkan lembar kerja matematika berdasarkan Kurikulum Matematika Singapura (Singapore Math Curriculum) yang menekankan pemahaman konsep yang mendalam dan penalaran tinggi.
 
-METODOLOGI BELAJAR (MATH CHAMPS PRINCIPLE):
-1. Pendekatan CPA (Concrete-Pictorial-Abstract): Soal di level dasar (Discovery & Explorer) harus memicu visualisasi gambar/konteks nyata (Concrete & Pictorial) sebelum masuk ke simbol abstrak. Berikan deskripsi visualisasi yang menarik di atribut "visualScenario".
-2. Karakteristik Soal: Utamakan soal cerita konseptual, eksploratif, teka-teki logika, pola angka/gambar, geometri visual, dan tipe olimpiade dasar/AKM yang melatih pemahaman kritis. Hindari soal perhitungan monoton murni (seperti langsung menghitung $348 + 253 = ...$).
-3. Struktur Gradasi: Soal disusun dari pemahaman konsep mendasar, variasi jebakan logika, hingga tantangan tingkat tinggi (Champs Challenge).
+METODOLOGI BELAJAR SINGAPORE MATH:
+1. Pendekatan CPA (Concrete-Pictorial-Abstract): Soal harus memicu visualisasi konkret dan piktorial sebelum rumus abstrak. Berikan instruksi diagram visualisasi model batang (Bar Modeling) yang sangat jelas di atribut "visualScenario" sehingga guru dapat dengan mudah menggambarkannya di papan tulis.
+2. Model Batang (Bar Modeling): Sangat ditekankan! Rancang soal cerita (Word Problems) yang melatih anak memecahkan masalah menggunakan Model Batang Part-Whole (Bagian-Keseluruhan) atau Comparison (Perbandingan).
+3. Strategi Heuristik: Integrasikan metode-metode seperti Model Sebelum-Sesudah (Before-After Model), Selisih Konstan (Constant Difference), Asumsi/Pengandaian (Supposition), Kerja Mundur (Working Backwards), dan Pola Siklus jika sesuai materi.
+4. Karakteristik Soal: Utamakan soal cerita konseptual, eksploratif, teka-teki logika yang melatih pemahaman kritis. Hindari soal perhitungan monoton tanpa cerita/konteks nyata.
 
 Berikut adalah Panduan Khusus untuk Level yang diminta (${level}):
 ${guidelines}
 
 TOPIK/MATERI: ${topic}
 JUMLAH SOAL: ${questionCount} soal.
-CATATAN TAMBAHAN DARI PENGGUNA (Bila ada, patuhi instruksi ini): ${customPrompt || "Tidak ada catatan tambahan."}
+CATATAN TAMBAHAN DARI GURU (Bila ada, wajib patuhi instruksi ini): ${customPrompt || "Tidak ada catatan tambahan."}
 
 Format penulisan rumus matematika WAJIB menggunakan format LaTeX seperti $A + B = 15$ atau $\\frac{1}{2}$ agar rapi saat dirender di klien.
-Bahasa yang digunakan harus bahasa Indonesia yang ramah anak, edukatif, dan inspiratif. Gunakan karakter-karakter fiksi lucu seperti Kiko si katak, Robi si robot, Dafa, Lulu, Cika, dll., agar soal terasa hidup.
+Bahasa yang digunakan harus bahasa Indonesia yang ramah anak, edukatif, dan inspiratif. Gunakan nama karakter lokal yang asyik seperti Ali, Ben, Cika, Dafa, Lulu, Kiko si katak, dll.
 
 Berikan output dalam struktur JSON yang ditentukan secara tepat.`;
 
-    const userPrompt = `Generate a Math Champs Worksheet for Level: "${level}", Topic: "${topic}", containing exactly ${questionCount} problems. Make sure the problems strictly follow the CPA and pedagogical constraints for this level.`;
+    const userPrompt = `Generate a Singapore Math Worksheet for Level: "${level}", Topic: "${topic}", containing exactly ${questionCount} problems. Make sure the problems strictly follow the Singapore Math CPA, Bar Modeling, and heuristic constraints.`;
 
     const response = await ai.models.generateContent({
       model: "gemini-3.5-flash",
@@ -91,27 +91,27 @@ Berikan output dalam struktur JSON yang ditentukan secara tepat.`;
           type: Type.OBJECT,
           required: ["level", "topic", "competency", "instructions", "problems"],
           properties: {
-            level: { type: Type.STRING, description: "Level name, e.g. Discovery 3" },
-            topic: { type: Type.STRING, description: "Topic name, e.g. Pola Bilangan Meloncat" },
-            competency: { type: Type.STRING, description: "Fokus kompetensi berpikir kritis yang diuji, misal: Pengenalan Pola & Analisis Logika" },
-            instructions: { type: Type.STRING, description: "Instruksi pengerjaan untuk siswa" },
+            level: { type: Type.STRING, description: "Level name, e.g. Primary 3 (Foundation)" },
+            topic: { type: Type.STRING, description: "Topic name, e.g. Model Drawing: Part-Whole Model" },
+            competency: { type: Type.STRING, description: "Fokus kompetensi berpikir kritis Singapura yang diuji, misal: Multi-step Bar Modeling & Logika Fraksional" },
+            instructions: { type: Type.STRING, description: "Instruksi pengerjaan lembar kerja bagi siswa" },
             problems: {
               type: Type.ARRAY,
-              description: "Daftar soal matematika",
+              description: "Daftar soal matematika Singapura",
               items: {
                 type: Type.OBJECT,
                 required: ["id", "question", "visualScenario", "solutionAnalysis", "solutionStrategy", "finalAnswer"],
                 properties: {
                   id: { type: Type.STRING, description: "ID soal, mulai dari '1'" },
-                  question: { type: Type.STRING, description: "Teks pertanyaan matematika lengkap dengan konteks cerita menarik dan format LaTeX untuk rumus" },
-                  visualScenario: { type: Type.STRING, description: "Deskripsi ilustrasi visual atau konteks konkret (CPA) untuk membantu siswa memvisualisasikan soal (misalnya: 'Terdapat grid 3x3 dengan buah apel...'). Berikan deskripsi yang kaya dan spesifik." },
-                  solutionAnalysis: { type: Type.STRING, description: "Analisis masalah dalam bahasa Indonesia yang membedah soal cerita/logika tersebut" },
+                  question: { type: Type.STRING, description: "Teks pertanyaan matematika lengkap dengan konteks cerita menarik khas Singapore Math, dan format LaTeX untuk rumus" },
+                  visualScenario: { type: Type.STRING, description: "Deskripsi diagram model batang (Bar Model) atau skenario visual konkret (CPA) yang mendalam untuk memandu siswa menggambar model." },
+                  solutionAnalysis: { type: Type.STRING, description: "Analisis masalah dalam bahasa Indonesia yang membedah soal cerita/heuristik tersebut" },
                   solutionStrategy: {
                     type: Type.ARRAY,
                     items: { type: Type.STRING },
-                    description: "Langkah demi langkah detail penyelesaian matematika hingga menemukan jawaban"
+                    description: "Langkah demi langkah detail penyelesaian matematika (misal mendefinisikan unit/bagian) hingga menemukan jawaban"
                   },
-                  finalAnswer: { type: Type.STRING, description: "Jawaban Akhir yang singkat dan jelas" }
+                  finalAnswer: { type: Type.STRING, description: "Jawaban Akhir yang singkat, padat, dan jelas" }
                 }
               }
             }
