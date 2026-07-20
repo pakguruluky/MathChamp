@@ -273,7 +273,13 @@ export default function App() {
   };
 
   const handleDownloadHTML = () => {
-    const title = `GenZi_Academy_Math_Champs_${activeWorksheet.level.replace(/[^a-zA-Z0-9]/g, "_")}`;
+    const sanitizeFilename = (str: string) => {
+      return str
+        .replace(/[^a-zA-Z0-9]/g, "_")
+        .replace(/__+/g, "_")
+        .replace(/^_+|_+$/g, "");
+    };
+    const title = sanitizeFilename(activeWorksheet.level);
     
     // Construct HTML string with KaTeX and Tailwind support
     const htmlContent = `<!DOCTYPE html>
@@ -348,7 +354,7 @@ export default function App() {
             ${activeWorksheet.level}
           </span>
         </div>
-        <h1 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">MATH WORKSHEET</h1>
+        <h1 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">GENZI MATH WORKSHEET</h1>
         <p class="text-xs text-slate-500 mt-0.5">Topik: <span class="text-blue-600 font-extrabold">${activeWorksheet.topic}</span></p>
       </div>
 
