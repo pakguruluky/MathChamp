@@ -53,9 +53,9 @@ function getLevelGuidelines(levelName: string): string {
 }
 
 // REST API for math generating
-app.post("/api/generate", async (req, res) => {
+app.post(["/api/generate", "/generate"], async (req, res) => {
   try {
-    const { level, topic, count, customPrompt } = req.body;
+    const { level, topic, count, customPrompt } = req.body || {};
 
     if (!level || !topic) {
       return res.status(400).json({ error: "Level dan Topik wajib diisi." });
@@ -64,67 +64,97 @@ app.post("/api/generate", async (req, res) => {
     const questionCount = Math.min(Math.max(Number(count) || 1, 1), 10);
     const guidelines = getLevelGuidelines(level);
 
-    const systemInstruction = `Anda adalah "Ruangguru Math Champs-Style Problem Generator Engine". Tugas utama Anda adalah menghasilkan lembar kerja matematika penalaran tinggi (High-Order Thinking Skills / HOTS) yang disesuaikan dengan jenjang level berdasarkan prinsip Math Champs.
+    const systemInstruction = `Anda adalah "GenZi Academy TKA Math Problem Generator Engine". Tugas utama Anda adalah menghasilkan lembar kerja matematika berdasarkan Kurikulum Nasional (SD, SMP, SMA Kelas 1 s.d. 12) yang bergradasi sistematis dan menguji Tes Kemampuan Akademik (TKA).
 
-METODOLOGI BELAJAR (MATH CHAMPS PRINCIPLE):
-1. Pendekatan CPA (Concrete-Pictorial-Abstract): Soal di level dasar (Discovery & Explorer) harus memicu visualisasi gambar/konteks nyata (Concrete & Pictorial) sebelum masuk ke simbol abstrak. Berikan deskripsi visualisasi yang menarik di atribut "visualScenario".
-2. Karakteristik Soal: Utamakan soal cerita konseptual, eksploratif, teka-teki logika, pola angka/gambar, geometri visual, dan tipe olimpiade dasar/AKM yang melatih pemahaman kritis. Hindari soal perhitungan monoton murni (seperti langsung menghitung $348 + 253 = ...$).
-3. Struktur Gradasi: Soal disusun dari pemahaman konsep mendasar, variasi jebakan logika, hingga tantangan tingkat tinggi (Champs Challenge).
+METODOLOGI BELAJAR & GRADASI SISTEMATIS:
+1. Gradasi Sistematis: Soal harus dirancang dari tingkat kemudahan bertahap (step-by-step) sehingga siswa merasakan progres yang mulus (easy-to-hard).
+2. Konseptual & TKA (HOTS): Hindari soal ingatan hafalan belaka. Fokuskan pada pemecahan masalah (Problem Solving), analisis matematika logis, dan penalaran tingkat tinggi (High-Order Thinking Skills).
+3. Pendekatan CPA & Visual: Berikan deskripsi skenario visual atau panduan representasi piktorial konkret yang sangat jelas di atribut "visualScenario" untuk memandu visualisasi.
 
 Berikut adalah Panduan Khusus untuk Level yang diminta (${level}):
 ${guidelines}
 
 TOPIK/MATERI: ${topic}
 JUMLAH SOAL: ${questionCount} soal.
-CATATAN TAMBAHAN DARI PENGGUNA (Bila ada, patuhi instruksi ini): ${customPrompt || "Tidak ada catatan tambahan."}
+CATATAN TAMBAHAN DARI GURU (Bila ada, wajib patuhi instruksi ini): ${customPrompt || "Tidak ada catatan tambahan."}
 
 Format penulisan rumus matematika WAJIB menggunakan format LaTeX seperti $A + B = 15$ atau $\\frac{1}{2}$ agar rapi saat dirender di klien.
-Bahasa yang digunakan harus bahasa Indonesia yang ramah anak, edukatif, dan inspiratif. Gunakan karakter-karakter fiksi lucu seperti Kiko si katak, Robi si robot, Dafa, Lulu, Cika, dll., agar soal terasa hidup.
+Bahasa yang digunakan harus bahasa Indonesia yang bersahabat, edukatif, dan inspiratif. Gunakan nama karakter lokal yang asyik seperti Ali, Ben, Cika, Dafa, Lulu, Kiko, dll.
 
 Berikan output dalam struktur JSON yang ditentukan secara tepat.`;
 
-    const userPrompt = `Generate a Math Champs Worksheet for Level: "${level}", Topic: "${topic}", containing exactly ${questionCount} problems. Make sure the problems strictly follow the CPA and pedagogical constraints for this level.`;
+    const userPrompt = `Generate a TKA Graded Math Worksheet for Level: "${level}", Topic: "${topic}", containing exactly ${questionCount} problems. Ensure the problems follow the progressive step-by-step gradations.`;
 
-    // Use gemini-3.5-flash as it is extremely capable, fast, and covers text reasoning perfectly without requiring paid key confirmation
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
-      contents: userPrompt,
-      config: {
-        systemInstruction,
-        temperature: 0.8,
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: Type.OBJECT,
-          required: ["level", "topic", "competency", "instructions", "problems"],
-          properties: {
-            level: { type: Type.STRING, description: "Level name, e.g. Discovery 3" },
-            topic: { type: Type.STRING, description: "Topic name, e.g. Pola Bilangan Meloncat" },
-            competency: { type: Type.STRING, description: "Fokus kompetensi berpikir kritis yang diuji, misal: Pengenalan Pola & Analisis Logika" },
-            instructions: { type: Type.STRING, description: "Instruksi pengerjaan untuk siswa" },
-            problems: {
-              type: Type.ARRAY,
-              description: "Daftar soal matematika",
-              items: {
-                type: Type.OBJECT,
-                required: ["id", "question", "visualScenario", "solutionAnalysis", "solutionStrategy", "finalAnswer"],
-                properties: {
-                  id: { type: Type.STRING, description: "ID soal, mulai dari '1'" },
-                  question: { type: Type.STRING, description: "Teks pertanyaan matematika lengkap dengan konteks cerita menarik dan format LaTeX untuk rumus" },
-                  visualScenario: { type: Type.STRING, description: "Deskripsi ilustrasi visual atau konteks konkret (CPA) untuk membantu siswa memvisualisasikan soal (misalnya: 'Terdapat grid 3x3 dengan buah apel...'). Berikan deskripsi yang kaya dan spesifik." },
-                  solutionAnalysis: { type: Type.STRING, description: "Analisis masalah dalam bahasa Indonesia yang membedah soal cerita/logika tersebut" },
-                  solutionStrategy: {
-                    type: Type.ARRAY,
-                    items: { type: Type.STRING },
-                    description: "Langkah demi langkah detail penyelesaian matematika hingga menemukan jawaban"
-                  },
-                  finalAnswer: { type: Type.STRING, description: "Jawaban Akhir yang singkat dan jelas" }
+    let response: any = null;
+    let attempts = 0;
+    const maxAttempts = 3;
+    let lastError: any = null;
+    let selectedModel = "gemini-3.5-flash";
+
+    while (attempts < maxAttempts) {
+      try {
+        response = await ai.models.generateContent({
+          model: selectedModel,
+          contents: userPrompt,
+          config: {
+            systemInstruction,
+            temperature: 0.8,
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: Type.OBJECT,
+              required: ["level", "topic", "competency", "instructions", "problems"],
+              properties: {
+                level: { type: Type.STRING, description: "Level name, e.g. Kelas 3 SD (Level C)" },
+                topic: { type: Type.STRING, description: "Topic name, e.g. Perkalian & Pembagian dasar" },
+                competency: { type: Type.STRING, description: "Fokus kompetensi berpikir kritis yang diuji, misal: Perkalian bersusun & pembagian bersisa" },
+                instructions: { type: Type.STRING, description: "Instruksi pengerjaan lembar kerja bagi siswa" },
+                problems: {
+                  type: Type.ARRAY,
+                  description: "Daftar soal matematika TKA Bergradasi",
+                  items: {
+                    type: Type.OBJECT,
+                    required: ["id", "question", "visualScenario", "solutionAnalysis", "solutionStrategy", "finalAnswer"],
+                    properties: {
+                      id: { type: Type.STRING, description: "ID soal, mulai dari '1'" },
+                      question: { type: Type.STRING, description: "Teks pertanyaan matematika lengkap dengan konteks cerita menarik, dan format LaTeX untuk rumus" },
+                      visualScenario: { type: Type.STRING, description: "Deskripsi skenario visual, ilustrasi konkret, atau diagram piktorial untuk memandu pemahaman murid." },
+                      solutionAnalysis: { type: Type.STRING, description: "Analisis masalah dalam bahasa Indonesia yang membedah soal cerita/heuristik tersebut" },
+                      solutionStrategy: {
+                        type: Type.ARRAY,
+                        items: { type: Type.STRING },
+                        description: "Langkah demi langkah detail penyelesaian matematika hingga menemukan jawaban akhir secara bergradasi"
+                      },
+                      finalAnswer: { type: Type.STRING, description: "Jawaban Akhir yang singkat, padat, dan jelas" }
+                    }
+                  }
                 }
               }
             }
           }
+        });
+
+        if (response && response.text) {
+          break;
+        }
+      } catch (err: any) {
+        lastError = err;
+        attempts++;
+        console.warn(`Attempt ${attempts} failed with model ${selectedModel}:`, err.message || err);
+
+        if (selectedModel === "gemini-3.5-flash") {
+          selectedModel = "gemini-3.1-flash-lite";
+          console.log(`Switching to fallback model: ${selectedModel}`);
+        }
+
+        if (attempts < maxAttempts) {
+          await new Promise((resolve) => setTimeout(resolve, 1500));
         }
       }
-    });
+    }
+
+    if (!response) {
+      throw lastError || new Error("Gagal membuat konten setelah beberapa percobaan.");
+    }
 
     const resultText = response.text;
     if (!resultText) {

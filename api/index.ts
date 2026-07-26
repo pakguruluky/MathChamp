@@ -7,14 +7,15 @@ dotenv.config();
 const app = express();
 app.use(express.json());
 
-// Initialize Gemini Client
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: {
-    headers: {
-      'User-Agent': 'aistudio-build',
-    }
+// Enable CORS middleware for Vercel deployment
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
   }
+  next();
 });
 
 // Helper prompt to get accurate grade mapping and CPA constraints for Graded TKA
@@ -44,9 +45,26 @@ function getLevelGuidelines(levelName: string): string {
 }
 
 // REST API for math generating
-app.post("/api/generate", async (req, res) => {
+app.post(["/api/generate", "/generate", "/"], async (req, res) => {
   try {
-    const { level, topic, count, customPrompt } = req.body;
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return res.status(500).json({
+        error: "GEMINI_API_KEY belum dikonfigurasi di lingkungan server (Environment Variable).",
+        details: "Atur GEMINI_API_KEY di dashboard Vercel / Settings."
+      });
+    }
+
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        }
+      }
+    });
+
+    const { level, topic, count, customPrompt } = req.body || {};
 
     if (!level || !topic) {
       return res.status(400).json({ error: "Level dan Topik wajib diisi." });
@@ -167,7 +185,7 @@ Berikan output dalam struktur JSON yang ditentukan secara tepat.`;
   }
 });
 
-app.get("/api/health", (req, res) => {
+app.get(["/api/health", "/health"], (req, res) => {
   res.json({ status: "ok" });
 });
 

@@ -53,10 +53,20 @@ export default function MathRenderer({ text, className = "" }: MathRendererProps
           formatted = formatted.replace(/\\sqrt\{([^}]+)\}/g, '<span class="font-sans">√</span><span class="border-t border-current px-0.5">$1</span>');
           formatted = formatted.replace(/\\sqrt\s*([0-9a-zA-Z]+)/g, '<span class="font-sans">√</span><span class="border-t border-current px-0.5">$1</span>');
 
-          // Render fractions: \frac{num}{den} -> <span class="inline-flex flex-col text-center align-middle text-xs px-1"><span class="border-b border-current">num</span><span>den</span></span>
-          // We will match iteratively
-          while (formatted.includes("\\frac{")) {
-            formatted = formatted.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '<span class="inline-flex flex-col text-center align-middle mx-1 text-[0.85em] leading-none"><span class="border-b border-current pb-0.5">$1</span><span class="pt-0.5">$2</span></span>');
+          // Render fractions safely without infinite loop risk
+          let fracLimit = 10;
+          while (formatted.includes("\\frac{") && fracLimit > 0) {
+            fracLimit--;
+            const newFormatted = formatted.replace(
+              /\\frac\{([^}]+)\}\{([^}]+)\}/g,
+              '<span class="inline-flex flex-col text-center align-middle mx-1 text-[0.85em] leading-none"><span class="border-b border-current pb-0.5">$1</span><span class="pt-0.5">$2</span></span>'
+            );
+            if (newFormatted === formatted) {
+              // If regex couldn't replace anything (e.g. malformed or incomplete \frac{), strip \frac{ to prevent stuck loop
+              formatted = formatted.replace(/\\frac\{([^}]+)\}/g, '$1').replace(/\\frac/g, '');
+              break;
+            }
+            formatted = newFormatted;
           }
 
           // Strip any remaining curly braces or unparsed LaTeX commands

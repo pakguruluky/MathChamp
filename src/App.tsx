@@ -23,7 +23,8 @@ import {
   ChevronRight,
   Sparkle,
   Download,
-  X
+  X,
+  AlertCircle
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -94,6 +95,8 @@ export default function App() {
   const [copied, setCopied] = useState(false);
   const [showPrintGuide, setShowPrintGuide] = useState(false);
   const [showDownloadModal, setShowDownloadModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   // Load history from LocalStorage
   useEffect(() => {
@@ -140,6 +143,7 @@ export default function App() {
   const handleGenerate = async () => {
     setLoading(true);
     setLoadingTipIdx(0);
+    setErrorMessage(null);
     
     const finalTopic = isCustomTopic ? customTopicText : selectedTopic;
 
@@ -155,11 +159,11 @@ export default function App() {
         })
       });
 
-      if (!response.ok) {
-        throw new Error("Respon server bermasalah");
-      }
-
       const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || data.details || "Respon server bermasalah saat membuat soal.");
+      }
       
       // Inject unique id & timestamp
       const newWorksheet: Worksheet = {
@@ -176,9 +180,9 @@ export default function App() {
       setActiveWorksheet(newWorksheet);
       setTabMode("interactive");
 
-    } catch (error) {
+    } catch (error: any) {
       console.error("Gagal membuat soal:", error);
-      alert("Oops! Terjadi gangguan komunikasi saat membuat soal. Silakan coba sesaat lagi.");
+      setErrorMessage(error?.message || "Oops! Terjadi gangguan komunikasi saat membuat soal. Silakan coba sesaat lagi.");
     } finally {
       setLoading(false);
     }
@@ -208,11 +212,14 @@ export default function App() {
   };
 
   const handleClearAllHistory = () => {
-    if (confirm("Apakah Anda yakin ingin menghapus seluruh riwayat lembar kerja?")) {
-      setHistory([]);
-      localStorage.removeItem("math_champs_worksheets");
-      setActiveWorksheet(DEFAULT_WORKSHEET);
-    }
+    setShowClearConfirm(true);
+  };
+
+  const confirmClearAllHistory = () => {
+    setHistory([]);
+    localStorage.removeItem("math_champs_worksheets");
+    setActiveWorksheet(DEFAULT_WORKSHEET);
+    setShowClearConfirm(false);
   };
 
   // Handles updating problems (e.g. edits by teacher)
@@ -602,6 +609,25 @@ export default function App() {
                 </div>
               </div>
 
+              {/* Error Message Banner */}
+              {errorMessage && (
+                <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs flex items-start justify-between gap-2 shadow-sm">
+                  <div className="flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-bold text-rose-800">Gagal Membuat Soal</p>
+                      <p className="mt-0.5 text-rose-600 leading-relaxed">{errorMessage}</p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setErrorMessage(null)}
+                    className="text-rose-400 hover:text-rose-600 font-bold text-base leading-none p-1 cursor-pointer"
+                  >
+                    ×
+                  </button>
+                </div>
+              )}
+
               {/* Custom Prompts / Extra Guidelines */}
               <div>
                 <label className="block text-xs font-black text-slate-400 uppercase tracking-wider mb-2">
@@ -981,6 +1007,44 @@ export default function App() {
                 >
                   <Download className="w-4 h-4" />
                   Mulai Unduh Berkas .HTML
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Clear History Confirmation Modal */}
+      <AnimatePresence>
+        {showClearConfirm && (
+          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-slate-100 text-center space-y-4"
+            >
+              <div className="w-12 h-12 bg-rose-100 rounded-2xl text-rose-600 flex items-center justify-center mx-auto">
+                <AlertCircle className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="font-extrabold text-slate-900 text-base">Hapus Seluruh Riwayat?</h3>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Tindakan ini akan menghapus semua lembar kerja yang tersimpan di browser Anda secara permanen.
+                </p>
+              </div>
+              <div className="flex gap-3 justify-center pt-2">
+                <button
+                  onClick={() => setShowClearConfirm(false)}
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl font-bold text-xs transition-colors cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  onClick={confirmClearAllHistory}
+                  className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-extrabold text-xs transition-all cursor-pointer shadow-md"
+                >
+                  Ya, Hapus Semua
                 </button>
               </div>
             </motion.div>
